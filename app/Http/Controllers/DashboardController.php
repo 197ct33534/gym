@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Queries\DailySummary;
 use App\Queries\HabitDay;
 use App\Queries\TrainingDay;
+use App\Queries\TrainingMatrix;
 use App\Queries\WeightTrend;
 use Illuminate\Http\Request;
 
@@ -23,6 +24,11 @@ class DashboardController extends Controller
         $data['progress'] = $trend->progress($user, $date);
         $data['today'] = now($user->profile->timezone)->toDateString();
 
-        return $request->is('api/*') ? response()->json(['data' => $data]) : view('dashboard', $data);
+        if ($request->is('api/*')) {
+            return response()->json(['data' => $data]);
+        }
+        $data['matrix'] = app(TrainingMatrix::class)->read($user, $date);
+
+        return view('dashboard', $data);
     }
 }

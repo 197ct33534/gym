@@ -1,17 +1,16 @@
 <x-shell title="Trang chủ">
-<section class="py-10 sm:py-16">
-<p class="uppercase tracking-widest text-xs text-lime-300 font-bold">Dinh dưỡng & vận động</p>
-<h1 class="mt-5 text-5xl sm:text-7xl font-black tracking-tight">Mỗi ngày<br>một bước <span class="text-lime-300">tiến.</span></h1>
-<p class="max-w-lg text-zinc-300 my-6">Ghi lại bữa ăn, theo dõi từng hiệp tập và xem cơ thể thay đổi qua từng tuần.</p>
-@guest
-<div class="flex gap-6 items-center"><a class="primary" href="/register">Bắt đầu</a><a href="/login">Đăng nhập</a></div>
-@else
-<a class="primary" href="/dashboard">Mở tổng quan →</a>
-@endguest
+<section class="cover">
+<div>
+<p class="eyebrow marker">Chương trình 90 ngày</p>
+<h1>Tập luyện.<br>Ăn uống.<br><em>Tiến bộ.</em></h1>
+<p>Ghi từng hiệp tập, kiểm tra lượng đạm trong mỗi bữa và theo dõi thay đổi của cơ thể qua từng tuần.</p>
+<a class="primary" href="{{ auth()->check()?'/dashboard':'/register' }}">{{ auth()->check()?'Mở tổng quan':'Bắt đầu' }} <x-icon name="arrow"/></a>
+</div>
+<div class="cover-photo"><span>90</span></div>
 </section>
-<div class="grid sm:grid-cols-3 gap-4">
-@foreach(['diary'=>['Nhật ký','Theo dõi năng lượng và đạm trong từng bữa ăn.'],'workout-plans'=>['Tập luyện','Xem lịch tuần và ghi kết quả từng hiệp.'],'progress'=>['Tiến độ','So sánh cân nặng và vòng bụng theo thời gian.']] as $path=>[$name,$description])
-<section class="tile"><h2>{{ $name }}</h2><p class="muted mt-2">{{ $description }}</p>@auth<a class="mt-2" href="/{{ $path }}">Mở {{ mb_strtolower($name) }} →</a>@endauth</section>
+<div class="chapters">
+@foreach(['workout-plans'=>['Tập luyện','Xếp lịch tuần, ghi mức tạ và đếm thời gian nghỉ.'],'diary'=>['Dinh dưỡng','Đối chiếu năng lượng và đạm với mục tiêu trong ngày.'],'progress'=>['Tiến độ','So sánh cân nặng và vòng bụng sau 7, 30 hoặc 90 ngày.']] as $path=>[$name,$description])
+<a href="{{ auth()->check()?'/'.$path:'/login' }}"><span class="eyebrow">0{{ $loop->iteration }}</span><h2>{{ $name }}</h2><x-icon name="open"/><p>{{ $description }}</p></a>
 @endforeach
 </div>
 </x-shell>

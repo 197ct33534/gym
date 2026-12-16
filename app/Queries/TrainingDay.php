@@ -10,7 +10,7 @@ class TrainingDay
     public function read(User $user, string $date): array
     {
         $day = CarbonImmutable::parse($date, 'UTC');
-        $plan = $user->workoutPlans()->active($date)->where('weekday', $day->isoWeekday())->withCount('lines')->first();
+        $plan = $user->workoutPlans()->active($date)->where('weekday', $day->isoWeekday())->withCount('lines')->withSum('lines', 'sets')->first();
         $logs = $user->workouts()->where('logged_on', $date)->withCount('sets')->orderBy('id')->get();
         $sessions = $logs->map(fn ($log) => [
             'id' => $log->id, 'title' => $log->plan_snapshot['title'], 'sets' => $log->sets_count,
@@ -22,7 +22,7 @@ class TrainingDay
 
         return [
             'next_start' => $plan ? null : $user->workoutPlans()->where('valid_from', '>', $date)->min('valid_from'),
-            'plan' => $plan?->only(['id', 'title', 'lines_count']),
+            'plan' => $plan?->only(['id', 'title', 'lines_count', 'lines_sum_sets']),
             'scheduled' => $plan !== null || $user->workoutPlans()->active($date)->exists(),
             'sessions' => $sessions, 'active_id' => $active,
             'completed' => $sessions->where('completed', true)->count(),

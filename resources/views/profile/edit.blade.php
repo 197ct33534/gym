@@ -4,7 +4,7 @@
 <form method="post" action="/profile" class="space-y-5">
 @csrf @method('PATCH')
 <section class="panel space-y-5">
-<h2>Thông tin cơ thể</h2>
+<h2 class="marker">Thông tin cơ thể</h2>
 @if($new)<p class="text-zinc-400">Kiểm tra các giá trị gợi ý và nhập tuổi, mức vận động thực tế.</p>@endif
 <div class="fields">
 <x-field label="Tuổi" name="age" type="number" min="1" max="120" :value="$values['age']??null" required/>
@@ -15,7 +15,7 @@
 </div>
 </section>
 <section class="panel space-y-5">
-<h2>Sinh hoạt</h2>
+<h2 class="marker">Sinh hoạt</h2>
 <div class="fields">
 <x-field label="Công việc" name="occupation" :value="$values['occupation']" required/>
 <label>Mức vận động<select name="activity_level" required><option value="">Chọn mức vận động</option>@foreach(config('onboarding.activity_level') as $key=>$label)<option value="{{ $key }}" @selected(old('activity_level',$values['activity_level']??null)===$key)>{{ $label }}</option>@endforeach</select></label>
@@ -31,7 +31,7 @@
 @if(!$new)
 <form class="tile my-5 space-y-3" method="post" action="/profile/avatar" enctype="multipart/form-data">
 @csrf
-<h2>Ảnh đại diện</h2>
+<h2 class="marker">Ảnh đại diện</h2>
 @if(auth()->user()->profile->avatar_path)<img src="/profile/avatar" alt="Ảnh đại diện" class="size-20 object-cover rounded-full">@endif
 <label>JPEG, PNG hoặc WebP · tối đa 2 MB, 2048 × 2048 px<input type="file" name="avatar" required accept="image/png,image/jpeg,image/webp"></label>
 <button class="chip">Cập nhật ảnh</button>

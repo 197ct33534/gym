@@ -6,8 +6,8 @@
 </form>
 </div>
 <x-habit-summary :summary="$summary" :date="$date"/>
-<section class="tile mb-5">
-<h2>Uống nước</h2>
+<div class="habit-grid"><section class="tile mb-5">
+<h2 class="marker">Uống nước</h2>
 <form method="post" action="/tracking/water" class="my-4 space-y-4">
 @csrf
 <input type="hidden" name="logged_on" value="{{ $date }}">
@@ -36,7 +36,7 @@
 @empty<p class="muted">Chưa ghi lần uống nào.</p>@endforelse
 </section>
 <section class="tile mb-5">
-<h2>Giấc ngủ và vận động</h2>
+<h2 class="marker">Giấc ngủ và vận động</h2>
 <p class="muted">Nhập tổng thời gian trong ngày. Để trống nếu chưa biết, nhập 0 nếu không có.</p>
 <form class="space-y-4 mt-3" method="post" action="/tracking/habits{{ $record?'/'.$record->id:'' }}">
 @csrf @if($record) @method('PATCH') @endif
@@ -49,5 +49,5 @@
 </form>
 @if($record)<form action="/tracking/habits/{{ $record->id }}" method="post" onsubmit="return confirm('Xóa thời gian ngủ và vận động hôm này?')">@csrf @method('DELETE')<button class="text-red-300">Xóa bản ghi thời gian</button></form>@endif
 </section>
-<x-training-day :training="$training" :date="$date" :today="$today"/>
+</div><x-training-day :training="$training" :date="$date" :today="$today"/>
 </x-shell>

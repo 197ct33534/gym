@@ -1,11 +1,11 @@
 <x-shell title="Nhật ký ăn uống">
+<x-day title="Nhật ký ăn uống" :date="$date"/>
 @if(app(\App\Services\FitnessAI::class)->available())
-<a class="chip" href="/recognitions">Nhận diện ảnh bằng AI</a>
+<a class="chip mb-4" href="/recognitions"><x-icon name="camera"/>Nhận diện ảnh bằng AI</a>
 @else
 <p class="muted mb-4">Nhận diện ảnh hiện chưa khả dụng. <a href="#add">Ghi món thủ công</a> · <a href="/recognitions">Xem bản nháp</a></p>
 @endif
-<x-day title="Nhật ký ăn uống" :date="$date"/>
-<div class="space-y-5">
+<div class="diary-columns"><div class="space-y-4">
 <div class="tile"><a href="/dashboard?date={{ $date }}">Tổng dinh dưỡng →</a>
 @if($summary['hasEntries'])<x-macros :data="$summary['totals']"/>@else<p class="muted">Chưa ghi món trong ngày.</p>@endif</div>
 @foreach(\App\Models\MealLog::SLOTS as $slot=>$name)
@@ -35,6 +35,6 @@
 @endif
 </section>
 @endforeach
-<livewire:diary :date="$date"/>
+</div><livewire:diary :date="$date"/>
 </div>
 </x-shell>

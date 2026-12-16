@@ -10,7 +10,7 @@
 <form action="/progress" method="post" id="record" class="tile mb-6 space-y-4">
 @csrf
 <input type="hidden" name="days" value="{{ $days }}">
-<h2>Ghi số đo</h2>
+<h2 class="marker">Ghi số đo</h2>
 <div class="grid gap-3 grid-cols-2 sm:grid-cols-3 [&>label:first-child]:col-span-2 sm:[&>label:first-child]:col-span-1">
 <x-field type="date" name="logged_on" label="Ngày đo" :max="$today" :value="$date" required/>
 <x-field type="number" name="kg" label="Cân nặng (kg)" min="0.01" max="999.99" step="0.01" inputmode="decimal"/>

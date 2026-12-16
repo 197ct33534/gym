@@ -45,7 +45,7 @@
 <p class="muted">Kỳ trước · {{ $previous['sessions'] }} buổi trong {{ $previous['training_days'] }} ngày</p>
 </section>
 @foreach(['Dinh dưỡng'=>['kcal','protein_g','carbs_g','fat_g'],'Thói quen'=>['water_ml','sleep_minutes','active_minutes'],'Số đo'=>['kg','waist_cm']] as $title=>$keys)
-<h2 class="mt-6 mb-3">{{ $title }}</h2>
+<h2 class="marker mt-6 mb-3">{{ $title }}</h2>
 <div class="grid sm:grid-cols-2 gap-3">
 @foreach($keys as $key)
 @php

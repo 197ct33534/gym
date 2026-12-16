@@ -6,6 +6,7 @@ use App\Actions\FinishWorkout;
 use App\Actions\WorkoutSession;
 use App\Http\Requests\StartWorkoutRequest;
 use App\Http\Requests\WorkoutSetRequest;
+use App\Queries\PreviousSets;
 use Illuminate\Http\Request;
 
 class WorkoutController extends Controller
@@ -32,7 +33,12 @@ class WorkoutController extends Controller
     {
         $log = $request->user()->workouts()->with('sets')->findOrFail($id);
 
-        return $request->is('api/*') ? response()->json(['data' => $log]) : view('workouts.session', compact('log'));
+        if ($request->is('api/*')) {
+            return response()->json(['data' => $log]);
+        }
+        $previous = app(PreviousSets::class)->forSession($request->user(), $log);
+
+        return view('workouts.session', compact('log', 'previous'));
     }
 
     public function sets(Request $request, int $id)

@@ -15,6 +15,9 @@
         "vite": "^7.0.7"
     },
     "dependencies": {
+        "@fontsource-variable/jetbrains-mono": "^5.3.1",
+        "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+        "@fontsource/barlow-condensed": "^5.3.1",
         "apexcharts": "^8.10.1"
     }
 }

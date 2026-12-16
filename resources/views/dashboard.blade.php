@@ -1,43 +1,57 @@
 <x-shell title="Tổng quan">
 <x-day title="Tổng quan" :date="$date"/>
-<x-progress-card :progress="$progress" :date="min($date,$today)"/>
+<div class="board">
 <x-training-day :training="$training" :date="$date" :today="$today"/>
-<x-habit-summary :summary="$habits" :date="min($date,$today)"/>
-@if(!$hasEntries)<p class="notice">Chưa ghi món nào trong ngày. <a href="/diary?date={{ $date }}#add">Ghi bữa đầu tiên →</a></p>@endif
-@if(!$goal)<a class="mb-3" href="/goals?date={{ $date }}">Chưa đặt mục tiêu cho ngày này · Mở mục tiêu →</a>@endif
-<section class="grid gap-3 sm:grid-cols-3">
-@foreach(['kcal'=>'Năng lượng','protein_g'=>'Protein','carbs_g'=>'Carb','fat_g'=>'Chất béo'] as $key=>$label)
-@php
-$isEnergy=$key==='kcal';
-$unit=$isEnergy?'kcal':'g';
-$target=$targets[$key];
-$delta=$remaining[$key];
-@endphp
-<article class="tile {{ $isEnergy?'sm:col-span-3 bg-linear-to-br from-zinc-900 to-lime-950':'' }}">
-<div class="flex justify-between gap-2 items-center flex-wrap"><h2>{{ $label }}</h2>
-@if($within[$key]??false)<span class="text-xs text-lime-300">Trong khoảng mục tiêu</span>@endif</div>
-<div class="mt-4 flex items-baseline flex-wrap gap-2">
-<strong class="{{ $isEnergy?'text-5xl':'text-3xl' }} tracking-tight">{{ $totals[$key] }}</strong>
-<span class="muted">{{ $target!==null?'/ '.$target:'' }} {{ $unit }}</span>
+<section class="tile nutrition">
+<div class="section-line"><h2><x-icon name="flame"/>Dinh dưỡng</h2><a href="/diary?date={{ $date }}" aria-label="Mở nhật ký ăn uống"><x-icon name="open"/></a></div>
+@php($energy=$targets['kcal'])
+<div class="energy">
+<div class="dial">
+<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="{{ $energy?min(100,100*$totals['kcal']/$energy):0 }} 100"/></svg>
+<div><b>{{ number_format($totals['kcal'],0,',','.') }}</b><small>KCAL</small></div>
 </div>
-@if($target!==null)
-<progress class="w-full h-2 my-3 accent-lime-300" aria-label="{{ $label }}" value="{{ min($target,$totals[$key]) }}" max="{{ $target }}"></progress>
-<p class="{{ $delta<0?'text-amber-300':'text-lime-300' }}">{{ $delta<0?'Vượt mốc':($delta==0?'Đạt mốc':'Còn lại') }} {{ $delta!=0?abs($delta).' '.$unit:'' }}</p>
-@if($isEnergy || $key==='protein_g')<p class="muted">Khoảng {{ (float)($isEnergy?$goal->kcal_min:$goal->protein_min) }}–{{ (float)($isEnergy?$goal->kcal_max:$goal->protein_max) }} {{ $unit }}</p>@endif
-@else<p class="muted">Chưa đặt mục tiêu</p>@endif
-</article>
+<div>
+<p class="muted">Mục tiêu ngày</p>
+<strong>{{ $energy?number_format($energy,0,',','.').' kcal':'Chưa đặt mục tiêu' }}</strong>
+@if($energy)<p class="delta">{{ $remaining['kcal']<0?'Vượt mốc':($remaining['kcal']==0?'Đạt mốc':'Còn lại') }} {{ $remaining['kcal']!=0?abs($remaining['kcal']).' kcal':'' }}</p>
+<small>Khoảng {{ (float)$goal->kcal_min }}–{{ (float)$goal->kcal_max }} kcal</small>@endif
+</div>
+</div>
+@foreach(['protein_g'=>'Protein','carbs_g'=>'Carb','fat_g'=>'Chất béo'] as $key=>$label)
+@php($target=$targets[$key])
+<div class="macro-line">
+<div><span>{{ $label }}</span><b>{{ $totals[$key] }} <small>{{ $target!==null?'/ '.$target:'' }} g</small></b></div>
+@if($target)<progress aria-label="{{ $label }}" value="{{ min($target,$totals[$key]) }}" max="{{ $target }}"></progress>
+@else<div class="no-target" title="Chưa đặt mục tiêu"></div>@endif
+</div>
+@endforeach
+@if($goal)<small class="protein-note">Đạm {{ (float)$goal->protein_min }}–{{ (float)$goal->protein_max }} g · {{ $remaining['protein_g']<0?'vượt':'còn' }} {{ abs($remaining['protein_g']) }} g</small>@else<a href="/goals?date={{ $date }}">Chưa đặt mục tiêu · Mở mục tiêu →</a>@endif
+@if($estimated)<p class="muted">Tổng có món ước tính.</p>@endif
+</section>
+<section class="tile consistency">
+<div class="section-line"><h2><x-icon name="meal-plans"/>Nhịp tập 90 ngày</h2><a href="/workouts">Lịch sử <x-icon name="open" :size="16"/></a></div>
+<p class="muted"><b>{{ $matrix['count'] }}</b> ngày đã tập <span>{{ $matrix['start'] }} — {{ $matrix['end'] }}</span></p>
+@php($legend=['done'=>'Đã tập','rest'=>'Nghỉ','planned'=>'Chưa tập','empty'=>'Chưa có lịch','future'=>'Sắp tới'])
+<div class="matrix" aria-label="Lịch tập 90 ngày">
+@foreach($matrix['cells'] as $key=>$state)
+<span class="{{ $state }} {{ $key===$today?'now':'' }}" title="{{ date('d/m/Y',strtotime($key)).' · '.$legend[$state] }}"></span>
+@endforeach
+</div>
+<div class="legend">@foreach($legend as $state=>$text)@continue($state==='future' && $date<=$today)<span><i class="{{ $state }}"></i>{{ $text }}</span>@endforeach<span><i class="now"></i>Hôm nay</span></div>
+</section>
+<x-progress-card :progress="$progress" :date="min($date,$today)"/>
+<section class="tile meal-list">
+<div class="section-line"><h2><x-icon name="diary"/>Ba bữa chính</h2><a href="/diary?date={{ $date }}">Nhật ký <x-icon name="open" :size="16"/></a></div>
+@if(!$hasEntries)<p class="muted">Chưa ghi món nào trong ngày.</p>@endif
+@foreach($slots as $slot=>$meal)
+<div class="meal-row">
+<span class="eyebrow">0{{ $loop->iteration }}</span>
+<div><strong>{{ $meal['name'] }}</strong>
+@if(count($meal['items']))<p class="muted">{{ $meal['items']->implode(' · ') }}</p><x-macros :data="$meal['totals']"/>@endif</div>
+<a href="/diary?date={{ $date }}&slot={{ $slot }}#add"><x-icon name="plus" :size="15"/>Ghi món</a>
+</div>
 @endforeach
 </section>
-@if($estimated)<p class="text-amber-300">Tổng có món ước tính.</p>@endif
-<div class="flex items-center justify-between gap-2 mt-8 mb-3"><h2>Ba bữa chính</h2><a href="/diary?date={{ $date }}">Xem nhật ký →</a></div>
-<div class="grid gap-3 sm:grid-cols-3">
-@foreach($slots as $slot=>$meal)
-<article class="tile flex flex-col justify-between">
-<div><h2>{{ $meal['name'] }}</h2>
-@if(count($meal['items']))<p class="muted">{{ $meal['items']->implode(' · ') }}</p><x-macros :data="$meal['totals']"/>
-@else<p class="muted">Chưa ghi món</p>@endif</div>
-<a href="/diary?date={{ $date }}&slot={{ $slot }}#add">+ Ghi món</a>
-</article>
-@endforeach
+<x-habit-summary :summary="$habits" :date="min($date,$today)"/>
 </div>
 </x-shell>

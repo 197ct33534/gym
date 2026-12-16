@@ -1,3 +1,18 @@
+const trigger = document.querySelector('#menu-trigger');
+if (trigger) {
+    const toggle = open => {
+        document.querySelector('.rail').classList.toggle('expanded', open);
+        trigger.setAttribute('aria-expanded', String(open));
+    };
+    trigger.onclick = () => toggle(trigger.getAttribute('aria-expanded') !== 'true');
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+            toggle(false);
+            trigger.focus();
+        }
+    });
+    document.addEventListener('click', e => { if (!e.target.closest('.rail')) toggle(false); });
+}
 const dialog = document.querySelector('#confirm-action');
 let target;
 document.addEventListener('submit', event => {
@@ -16,6 +31,15 @@ dialog.querySelector('[data-accept]').onclick = () => {
     delete target.dataset.confirm;
     target.requestSubmit();
 };
+
+document.querySelectorAll('[data-question]').forEach(button => {
+    button.onclick = () => {
+        const field = document.querySelector('textarea[name=question]');
+        field.value = button.dataset.question;
+        field.dispatchEvent(new Event('input',{bubbles:true}));
+        field.focus();
+    };
+});
 
 const elapsed = document.querySelector('#elapsed');
 if (elapsed) {

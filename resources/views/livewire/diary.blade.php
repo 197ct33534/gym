@@ -2,9 +2,9 @@
 <div class="flex justify-between items-center gap-3"><h2>Ghi món</h2><a href="/foods/create">+ Tạo món riêng</a></div>
 <div class="flex items-end flex-wrap gap-3">
 <label class="grow">Tìm thực phẩm<input type="search" wire:model.live.debounce.250ms="query" placeholder="Tên món" maxlength="120"></label>
-<button type="button" class="chip" wire:click="$toggle('favorites')" aria-pressed="{{ $favorites?'true':'false' }}">{{ $favorites?'★':'☆' }} Yêu thích</button>
+<button type="button" class="chip" wire:click="$toggle('favorites')" aria-pressed="{{ $favorites?'true':'false' }}"><x-icon name="star" :size="17"/> Yêu thích</button>
 </div>
-<div class="grid sm:grid-cols-2 gap-2">
+<div class="ingredient-options">
 @forelse($foods as $food)
 <button class="text-left p-3 bg-zinc-950 rounded-xl hover:ring-1 ring-lime-300 min-w-0 break-words" type="button" wire:key="option-{{ $food->id }}" wire:click="add({{ $food->id }})" wire:loading.attr="disabled" @disabled(count($items)>=30)>
 <span class="text-lime-300">+ </span>{{ $food->name }}<span class="block muted">{{ $food->preparation }} · {{ (float)$food->nutrition->kcal }} kcal / {{ (float)$food->nutrition->basis_qty }} {{ $food->base_unit }}</span>

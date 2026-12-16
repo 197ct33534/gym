@@ -1,6 +1,6 @@
-const version = 'fit90-public-v1';
+const version = 'fit90-public-v2';
 const offline = '/offline.html';
-const files = [offline, '/icons/fit90-192-v1.png', '/icons/fit90-512-v1.png', '/icons/maskable-512-v1.png'];
+const files = [offline, '/icons/fit90-192-v2.png', '/icons/fit90-512-v2.png', '/icons/maskable-512-v2.png'];
 self.addEventListener('install', event => {
     event.waitUntil((async () => {
         const cache = await caches.open(version);

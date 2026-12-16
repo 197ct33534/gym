@@ -18,8 +18,11 @@
 </article>
 @endforeach
 @elseif($enabled)
-<div class="tile"><h2>Bạn muốn xem gì hôm nay?</h2>
-<p class="muted">Hỏi về lượng đạm còn lại, gợi ý bữa ăn hoặc lịch tập. Coach chỉ đọc dữ liệu của bạn.</p></div>
+<section class="coach-intro"><h2>Bạn muốn xem gì hôm nay?</h2>
+<p class="muted">Chọn một câu hỏi để điền vào ô bên dưới. Coach chỉ đọc dữ liệu của bạn.</p>
+@foreach(['Tôi còn bao nhiêu kcal và đạm hôm nay?','Gợi ý một bữa ăn từ kho thực phẩm.','Lịch tập hôm nay có những bài nào?'] as $question)
+<button type="button" data-question="{{ $question }}">{{ $question }} <x-icon name="arrow" :size="17"/></button>
+@endforeach</section>
 @endif
 @if($waiting)
 <script>setTimeout(()=>location.reload(),4000)</script>

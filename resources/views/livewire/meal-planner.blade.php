@@ -1,7 +1,7 @@
 <div class="space-y-3">
 <div class="flex gap-3 flex-wrap items-end">
 <label class="grow">Tìm nguyên liệu<input wire:model.live.debounce.250ms="query" type="search" maxlength="120" placeholder="Tên thực phẩm" wire:keydown.enter.prevent></label>
-<button class="chip" type="button" wire:click="$toggle('favorites')">{{ $favorites?'★':'☆' }} Yêu thích</button>
+<button class="chip" type="button" wire:click="$toggle('favorites')" aria-pressed="{{ $favorites?'true':'false' }}"><x-icon name="star" :size="17"/> Yêu thích</button>
 </div>
 @forelse($foods as $food)
 <button type="button" class="block text-left w-full border-b border-zinc-800 py-2 break-words" wire:key="food-{{ $food->id }}" wire:click="choose({{ $food->id }})">

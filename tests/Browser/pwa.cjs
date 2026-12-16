@@ -30,6 +30,7 @@ assert(base?.startsWith('https://') && email && password, 'Provide HTTPS test UR
         await page.locator('#offline-notice').waitFor();
         const writes=[];
         page.on('request',r=>{if(r.method()!=='GET')writes.push(r.method())});
+        await page.click('#menu-trigger');
         await page.click('form[action="/logout"] button');
         assert.deepEqual(writes,[]);
         const offline=await page.goto(base+'/dashboard');
@@ -42,6 +43,7 @@ assert(base?.startsWith('https://') && email && password, 'Provide HTTPS test UR
         assert(await page.evaluate(()=>fetch('/api/v1/conversations').then(()=>false,()=>true)));
         await context.setOffline(false);
         await page.goto(base+'/profile');
+        await page.click('#menu-trigger');
         await page.click('form[action="/logout"] button');
         await second.waitForURL(base+'/');
         await page.goBack();
@@ -55,7 +57,7 @@ assert(base?.startsWith('https://') && email && password, 'Provide HTTPS test UR
             }
             return paths.sort();
         });
-        assert.deepEqual(cached,['/icons/fit90-192-v1.png','/icons/fit90-512-v1.png','/icons/maskable-512-v1.png','/offline.html']);
+        assert.deepEqual(cached,['/icons/fit90-192-v2.png','/icons/fit90-512-v2.png','/icons/maskable-512-v2.png','/offline.html']);
         assert.deepEqual(errors,[]);
         console.log('Offline, write prevention, cache, multi-tab logout and Back OK');
     } finally { await context.close(); }

@@ -7,12 +7,12 @@ if (! is_dir($dir)) {
 }
 foreach (['fit90-192' => 192, 'fit90-512' => 512, 'maskable-512' => 512, 'apple-180' => 180] as $name => $size) {
     $src = imagecreatetruecolor(1024, 1024);
-    imagefill($src, 0, 0, 0x09090B);
+    imagefill($src, 0, 0, 0x0D0E10);
     $scale = str_starts_with($name, 'maskable') ? 0.78 : 1;
     foreach ([[236, 190, 880, 190, 848, 328, 390, 328, 365, 432, 680, 432, 648, 566, 332, 566, 270, 834, 86, 834], [752, 432, 934, 432, 840, 834, 658, 834]] as $polygon) {
         $points = array_map(fn ($v) => (int) round(512 + ($v - 512) * $scale), $polygon);
-        imagefilledpolygon($src, $points, 0xBEF264);
+        imagefilledpolygon($src, $points, 0xE84C22);
     }
     $out = imagescale($src, $size, $size, IMG_BICUBIC_FIXED);
-    imagepng($out, "$dir/$name-v1.png", 9);
+    imagepng($out, "$dir/$name-v2.png", 9);
 }

@@ -7,14 +7,14 @@ for (const node of document.querySelectorAll('[data-trend]')) {
     const data = JSON.parse(trend).map(({x, y}) => ({x: Date.parse(x + 'T00:00:00Z'), y}));
     const chart = new ApexCharts(node, {
         chart: {
-            type: 'line', height: 240, background: 'transparent', foreColor: '#a1a1aa',
+            fontFamily: 'JetBrains Mono Variable, monospace', type: 'line', height: 240, background: 'transparent', foreColor: '#aeb1b6',
             toolbar: {show: false}, zoom: {enabled: false}, animations: {enabled: false},
         },
         series: [{name: label, data}],
-        colors: [unit === 'kg' ? '#bef264' : '#7dd3fc'],
+        colors: [unit === 'kg' ? '#E84C22' : '#F2F1ED'],
         stroke: {width: 3, curve: 'straight'},
         markers: {size: data.length > 30 ? 3 : 5, showNullDataPoints: false, strokeWidth: 0},
-        grid: {borderColor: '#303035'},
+        grid: {borderColor: '#26292E'},
         xaxis: {
             type: 'datetime', min: data[0].x, max: data.at(-1).x,
             labels: {formatter: (value, time) => formatDay.format(time)},

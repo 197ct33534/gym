@@ -4,7 +4,7 @@
 @if($current)<a class="primary mb-4" href="/meal-plans/{{ $current->id }}">Mở tuần này →</a>@endif
 <form method="post" action="/meal-plans" class="tile space-y-4">
 @csrf
-<h2>Lập thực đơn</h2>
+<h2 class="marker">Lập thực đơn</h2>
 <div class="fields">
 <x-field label="Tên thực đơn" name="title" required maxlength="100"/>
 <x-field label="Thứ hai đầu tuần" type="date" name="week_start" step="7" min="1970-01-05" :value="$current?$current->dateFor(7):$monday" required/>

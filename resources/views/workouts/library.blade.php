@@ -1,7 +1,7 @@
 <x-shell title="Thư viện bài tập">
 <a href="/workout-plans">← Lịch tuần</a>
 <h1 class="mb-5">Thư viện bài tập</h1>
-@include('workouts.exercise-form',['exercise'=>null])
+<details class="tile"><summary>+ Thêm bài riêng</summary>@include('workouts.exercise-form',['exercise'=>null])</details>
 <div class="fields mt-6">
 <label>Tìm bài tập<input id="exercise-query" type="search" placeholder="Ví dụ kéo xô"></label>
 <label>Nhóm cơ<select id="exercise-group"><option value="">Tất cả nhóm cơ</option>
