@@ -1,0 +1,178 @@
+{
+    "168409": {
+        "name": "Dưa leo",
+        "preparation": "Sống, còn vỏ",
+        "carbs_g": "3.63",
+        "kcal": "15",
+        "fat_g": "0.11",
+        "protein_g": "0.65"
+    },
+    "168484": {
+        "name": "Khoai lang",
+        "preparation": "Luộc, bỏ vỏ",
+        "carbs_g": "17.72",
+        "kcal": "76",
+        "protein_g": "1.37",
+        "fat_g": "0.14"
+    },
+    "169097": {
+        "name": "Cam",
+        "preparation": "Tươi",
+        "fat_g": "0.12",
+        "carbs_g": "11.75",
+        "kcal": "47",
+        "protein_g": "0.94"
+    },
+    "169705": {
+        "name": "Yến mạch",
+        "preparation": "Hạt khô",
+        "protein_g": "16.89",
+        "fat_g": "6.9",
+        "carbs_g": "66.27",
+        "kcal": "389"
+    },
+    "169756": {
+        "name": "Gạo trắng hạt dài",
+        "preparation": "Chưa nấu, không bổ sung vi chất",
+        "protein_g": "7.13",
+        "fat_g": "0.66",
+        "carbs_g": "79.95",
+        "kcal": "365"
+    },
+    "169757": {
+        "name": "Cơm trắng hạt dài",
+        "preparation": "Đã nấu, không muối, không bổ sung vi chất",
+        "fat_g": "0.28",
+        "carbs_g": "28.17",
+        "kcal": "130",
+        "protein_g": "2.69"
+    },
+    "169967": {
+        "name": "Bông cải xanh",
+        "preparation": "Luộc, để ráo, không muối",
+        "fat_g": "0.41",
+        "protein_g": "2.38",
+        "carbs_g": "7.18",
+        "kcal": "35"
+    },
+    "170393": {
+        "name": "Cà rốt",
+        "preparation": "Sống",
+        "protein_g": "0.93",
+        "fat_g": "0.24",
+        "carbs_g": "9.58",
+        "kcal": "41"
+    },
+    "170440": {
+        "name": "Khoai tây",
+        "preparation": "Luộc, bỏ vỏ, không muối",
+        "carbs_g": "20.01",
+        "kcal": "86",
+        "fat_g": "0.1",
+        "protein_g": "1.71"
+    },
+    "170457": {
+        "name": "Cà chua đỏ",
+        "preparation": "Chín cây, ăn sống",
+        "carbs_g": "3.89",
+        "kcal": "18",
+        "fat_g": "0.2",
+        "protein_g": "0.88"
+    },
+    "170567": {
+        "name": "Hạnh nhân",
+        "preparation": "Nhân hạt",
+        "protein_g": "21.15",
+        "fat_g": "49.93",
+        "carbs_g": "21.55",
+        "kcal": "579"
+    },
+    "170894": {
+        "name": "Sữa chua Hy Lạp",
+        "preparation": "Nguyên vị, không béo",
+        "protein_g": "10.19",
+        "fat_g": "0.39",
+        "carbs_g": "3.6",
+        "kcal": "59"
+    },
+    "171265": {
+        "name": "Sữa nguyên kem",
+        "preparation": "3,25% béo, bổ sung vitamin D",
+        "fat_g": "3.25",
+        "carbs_g": "4.8",
+        "kcal": "61",
+        "protein_g": "3.15"
+    },
+    "171413": {
+        "name": "Dầu ô liu",
+        "preparation": "Dùng nấu ăn hoặc trộn",
+        "fat_g": "100",
+        "carbs_g": "0",
+        "kcal": "884",
+        "protein_g": "0"
+    },
+    "171477": {
+        "name": "Ức gà",
+        "preparation": "Nướng, chỉ lấy thịt",
+        "fat_g": "3.57",
+        "carbs_g": "0",
+        "kcal": "165",
+        "protein_g": "31.02"
+    },
+    "171688": {
+        "name": "Táo",
+        "preparation": "Tươi, còn vỏ",
+        "carbs_g": "13.81",
+        "kcal": "52",
+        "fat_g": "0.17",
+        "protein_g": "0.26"
+    },
+    "171705": {
+        "name": "Bơ quả",
+        "preparation": "Tươi",
+        "protein_g": "2",
+        "fat_g": "14.66",
+        "carbs_g": "8.53",
+        "kcal": "160"
+    },
+    "172475": {
+        "name": "Đậu phụ cứng",
+        "preparation": "Chưa nấu, kết tủa bằng canxi sulfat",
+        "carbs_g": "2.78",
+        "kcal": "144",
+        "protein_g": "17.27",
+        "fat_g": "8.72"
+    },
+    "173424": {
+        "name": "Trứng gà",
+        "preparation": "Luộc chín kỹ, bỏ vỏ",
+        "kcal": "155",
+        "protein_g": "12.58",
+        "fat_g": "10.61",
+        "carbs_g": "1.12"
+    },
+    "173806": {
+        "name": "Đậu phộng",
+        "preparation": "Rang khô, không muối",
+        "protein_g": "24.35",
+        "carbs_g": "21.26",
+        "kcal": "587",
+        "fat_g": "49.66"
+    },
+    "173944": {
+        "name": "Chuối",
+        "preparation": "Tươi",
+        "carbs_g": "22.84",
+        "kcal": "89",
+        "protein_g": "1.09",
+        "fat_g": "0.33"
+    },
+    "175168": {
+        "name": "Cá hồi Đại Tây Dương",
+        "preparation": "Nuôi, nướng khô",
+        "fat_g": "12.35",
+        "carbs_g": "0",
+        "protein_g": "22.1",
+        "kcal": "206"
+    }
+}

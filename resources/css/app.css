@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@media (display-mode: standalone) { #install-guide { display:none } }
+[aria-invalid="true"] { border-color:#fda4af }
+@supports selector(input::-webkit-datetime-edit) {
+    input[type=date][data-display]:not(:focus)::-webkit-datetime-edit { display:none }
+    input[type=date][data-display]:not(:focus)::before { content:attr(data-display); flex:1; }
+}
+@source "../views/**/*.blade.php";
+@layer base {
+    body { @apply bg-zinc-950 text-zinc-100 max-w-4xl mx-auto px-5 pb-12; color-scheme:dark; background: radial-gradient(ellipse at top right,#202b1c,transparent 48%) #09090b; min-height:100dvh; }
+    header { @apply border-b border-zinc-800; }
+    a { @apply text-lime-300 font-medium inline-flex items-center min-h-11; }
+    button { @apply min-h-11 cursor-pointer; }
+    h1 { @apply text-3xl font-bold tracking-tight; }
+    h2 { @apply text-lg font-semibold; }
+    label { @apply block text-sm font-medium text-zinc-300 min-w-0; }
+    input,select { @apply mt-2 block w-full bg-zinc-950 rounded-xl border border-zinc-700 py-3 px-3 text-base text-white; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-lime-300; }
+}
+@layer components {
+    .panel { @apply bg-zinc-900/90 border border-zinc-800 p-5 sm:p-8 rounded-3xl; }
+    .primary { @apply rounded-xl inline-flex justify-center items-center py-3 px-5 bg-lime-300 text-zinc-950 font-bold hover:bg-lime-200; }
+    .notice { @apply mx-auto max-w-lg p-4 mb-6 rounded-xl bg-zinc-800 text-sm break-words; }
+    .fields { @apply grid gap-5 sm:grid-cols-2; }
+}
+@layer components {
+    .tile { @apply p-4 rounded-2xl bg-zinc-900 border border-zinc-800 min-w-0; overflow-wrap:anywhere; }
+    .chip { @apply px-4 py-2 rounded-xl border border-zinc-700 text-sm font-semibold hover:border-lime-300; }
+    .muted { @apply text-sm text-zinc-400 leading-6; }
+}

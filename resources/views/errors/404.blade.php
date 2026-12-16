@@ -1,0 +1,1 @@
+<x-shell title="Không tìm thấy trang"><section class="tile my-8"><p class="text-lime-300">404</p><h1 class="my-4">Không tìm thấy trang</h1><p>Đường dẫn có thể đã thay đổi hoặc bạn không có quyền xem.</p><a href="/">Quay về trang chủ →</a></section></x-shell>

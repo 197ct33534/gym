@@ -1,0 +1,7 @@
+interface:
+  display_name: "Gym Fit 90 UI"
+  short_description: "Thiết kế và lập trình giao diện thể thao cho FIT90"
+  default_prompt: "Dùng $gym-fit-90-ui để cập nhật giao diện FIT90 theo phong cách Athletic Editorial và kiểm tra trên di động."
+
+policy:
+  allow_implicit_invocation: true

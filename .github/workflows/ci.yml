@@ -1,0 +1,30 @@
+name: FIT90
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    env:
+      DB_DATABASE: fit90_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare disposable configuration
+        run: |
+          cp .env.example .env
+          sed -i "s|^DB_PASSWORD=.*|DB_PASSWORD=$(openssl rand -hex 24)|" .env
+          echo "APP_KEY=base64:$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      - run: docker compose config -q && docker compose up -d --build --wait
+      - name: Verify runtime and migrations
+        run: |
+          docker compose exec -T app php -v
+          docker compose exec -T app composer check-platform-reqs
+          docker compose exec -T app php artisan migrate --force
+          docker compose exec -T app php artisan migrate:rollback --force
+          docker compose exec -T app php artisan migrate --force
+          docker compose exec -T app vendor/bin/pint --test
+          docker compose exec -T -e APP_ENV=testing app php artisan test
+          curl --retry 5 --retry-all-errors -fsS http://127.0.0.1:8080/up >/dev/null
+          curl -fsS http://127.0.0.1:8080/ | grep -q FIT90
+      - if: always()
+        run: docker compose down -v
