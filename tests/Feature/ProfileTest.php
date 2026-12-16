@@ -10,6 +10,17 @@ class ProfileTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_vietnamese_decimals_are_saved_and_displayed(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $profile = config('onboarding.profile') + ['age' => 27, 'activity_level' => 'light'];
+        $profile['height_cm'] = '180,25';
+        $this->patch('/profile', $profile)->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('user_profiles', ['height_cm' => 180.25]);
+        $this->get('/profile')->assertSee('180,25');
+        $this->patch('/profile', ['target_kg' => '90,123'])->assertSessionHasErrors('target_kg');
+    }
+
     public function test_profile_requires_verification(): void
     {
         $this->get('/profile')->assertRedirect('/login');

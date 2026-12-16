@@ -1,6 +1,6 @@
 <div>
 <div class="flex flex-wrap gap-3 items-end mb-5">
-<label class="grow">Tên món<input type="search" wire:model.live.debounce.250ms="query" maxlength="120" placeholder="Thử “ức gà” hoặc “uc ga”"></label>
+<x-food-query label="Tên món" placeholder="Thử “ức gà” hoặc “uc ga”"/>
 <button type="button" wire:click="$toggle('favorites')" aria-pressed="{{ $favorites?'true':'false' }}" class="chip {{ $favorites?'text-lime-300':'' }}"><x-icon name="star" :size="17"/> Yêu thích</button>
 </div>
 <div class="catalog">

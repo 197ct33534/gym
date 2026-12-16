@@ -12,7 +12,7 @@ $last=$previous->get($line['exercise_id'])?->get($number);
 <div class="set-number"><span>Hiệp</span><b>{{ $number }}</b></div>
 <div class="last-set"><span>Lần trước</span><b>{{ $last?(float)$last->load_kg.' × '.$last->reps:'—' }}</b></div>
 @foreach(['load_kg'=>'Tạ (kg)','reps'=>'Số lần','rest_seconds'=>'Nghỉ (s)'] as $key=>$label)
-<label>{{ $label }}<input type="number" name="{{ $key }}" required value="{{ $set?->$key }}" placeholder="{{ $line[$key]??'—' }}" inputmode="{{ $key==='load_kg'?'decimal':'numeric' }}" min="{{ $key==='reps'?1:0 }}" step="{{ $key==='load_kg'?'0.01':'1' }}" max="{{ ['reps'=>9999,'load_kg'=>99999.99,'rest_seconds'=>86400][$key] }}"></label>
+<label>{{ $label }}<input type="number" name="{{ $key }}" required value="{{ $set?->$key }}" placeholder="—" inputmode="{{ $key==='load_kg'?'decimal':'numeric' }}" min="{{ $key==='reps'?1:0 }}" step="{{ $key==='load_kg'?'0.01':'1' }}" max="{{ ['reps'=>9999,'load_kg'=>99999.99,'rest_seconds'=>86400][$key] }}"></label>
 @endforeach
 <button class="{{ $set?'chip':'primary' }}" aria-label="{{ $set?'Cập nhật hiệp':'Lưu hiệp '.$number }}"><x-icon name="check"/><span>{{ $set?'Cập nhật hiệp':'Lưu hiệp '.$number }}</span></button>
 </form>

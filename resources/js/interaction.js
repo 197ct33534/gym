@@ -46,6 +46,32 @@ document.querySelectorAll('[data-question]').forEach(button => {
     };
 });
 
+document.addEventListener('change', event => {
+    const input = event.target;
+    if (!input.matches('.photo-picker input[type=file]')) return;
+    input.closest('.photo-picker').querySelector('.photo-name').textContent =
+        input.files[0]?.name || 'Chưa chọn ảnh';
+});
+
+// A soft keyboard can shrink the visual viewport without moving the layout viewport.
+function revealMobileField() {
+    const field = document.activeElement;
+    if (!field?.matches('main input:not([type=file]), main textarea') || innerWidth > 810) return;
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop ?? 0;
+    const bottom = top + (viewport?.height ?? innerHeight);
+    const timer = document.querySelector('.timer-bar')?.getBoundingClientRect();
+    const visibleTop = Math.max(top, timer?.bottom ?? 0) + 12;
+    const rect = field.getBoundingClientRect();
+    if (rect.bottom > bottom - 16 || rect.top < visibleTop) {
+        window.scrollBy(0, (rect.top + rect.bottom - visibleTop - bottom) / 2);
+    }
+}
+const queueReveal = () => requestAnimationFrame(revealMobileField);
+window.visualViewport?.addEventListener('resize', queueReveal);
+window.addEventListener('resize', queueReveal);
+document.addEventListener('focusin', queueReveal);
+
 const elapsed = document.querySelector('#elapsed');
 if (elapsed) {
     const rest = document.querySelector('#rest');
@@ -54,7 +80,9 @@ if (elapsed) {
     const key = 'rest:' + location.pathname;
     let end = Number(sessionStorage.getItem(key));
     function tick() {
-        elapsed.textContent = format(Math.max(0, Math.floor(Date.now()/1000) - Number(elapsed.dataset.start)));
+        const duration = Math.max(0, Math.floor(Date.now()/1000) - Number(elapsed.dataset.start));
+        elapsed.textContent = format(duration);
+        document.querySelector('#long-session').hidden = duration <= 3600;
         if (!end) return;
         const left = Math.ceil((end-Date.now())/1000);
         stop.hidden = left <= 0;

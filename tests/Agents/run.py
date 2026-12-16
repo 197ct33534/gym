@@ -60,7 +60,8 @@ with tempfile.TemporaryDirectory(prefix="fit90-", dir=TOOLS) as temp:
                     time.sleep(.15)
             else:
                 raise RuntimeError("QA server unavailable, see server.log")
-            commands = {"desktop": ["node", "--experimental-strip-types", str(HERE / "desktop.mjs")],
+            commands = {"sizes": [sys.executable, str(HERE / "sizes.py")],
+                        "desktop": ["node", "--experimental-strip-types", str(HERE / "desktop.mjs")],
                         "android": [sys.executable, str(HERE / "phone.py"), "android"],
                         "iphone": [sys.executable, str(HERE / "phone.py"), "iphone"],
                         "pwa": ["node", str(ROOT / "tests/Browser/pwa.cjs")]}

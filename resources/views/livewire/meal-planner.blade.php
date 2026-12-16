@@ -1,6 +1,6 @@
 <div class="space-y-3">
 <div class="flex gap-3 flex-wrap items-end">
-<label class="grow">Tìm nguyên liệu<input wire:model.live.debounce.250ms="query" type="search" maxlength="120" placeholder="Tên thực phẩm" wire:keydown.enter.prevent></label>
+<x-food-query label="Tìm nguyên liệu" placeholder="Tên thực phẩm"/>
 <button class="chip" type="button" wire:click="$toggle('favorites')" aria-pressed="{{ $favorites?'true':'false' }}"><x-icon name="star" :size="17"/> Yêu thích</button>
 </div>
 @forelse($foods as $food)

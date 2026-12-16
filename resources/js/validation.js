@@ -31,6 +31,7 @@ function clearError(input) {
 
 function invalidMessage(field) {
     const v = field.validity;
+    if (v.patternMismatch && field.inputMode === 'decimal') return 'Nhập số với tối đa 2 chữ số sau dấu phẩy.';
     if (v.badInput) return 'Vui lòng nhập giá trị hợp lệ.';
     if (v.valueMissing) {
         if (field.type === 'checkbox') return 'Hãy đánh dấu ô xác nhận để tiếp tục.';

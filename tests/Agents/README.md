@@ -18,6 +18,7 @@ Lệnh có -Install vừa cài vừa chạy. Lệnh kế tiếp dành cho nhữn
 
 - [web-agent-testers](https://github.com/pierridotite/web-agent-testers) cung cấp Recorder, Playwright Chromium và ảnh màn hình. desktop.mjs chạy 1314 × 881, kiểm tra 20 trang ở 360, 768 và 1314 px, điều hướng 11 mục và kiểm tra thao tác bằng DOM.
 - [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) cung cấp Browser và các lệnh tap, screen. phone.py chạy hai hồ sơ Pixel 5 trên Chromium và iPhone 13 Mini trên WebKit với cảm ứng, tiếng Việt và giảm chuyển động. Đây là mô phỏng web, không phải thiết bị thật.
+- sizes.py dùng Chrome DevTools Protocol để kiểm tra đúng 390 × 844 và 360 × 800, khôi phục tìm kiếm sau khi xóa, vùng chạm điều hướng và ghi hiệp, chọn ảnh, số thập phân và buổi tập dài. Mô phỏng bàn phím bằng cách giảm chiều cao vùng nhìn 300 px và gửi văn bản qua CDP. Cần thiết bị thật để kiểm tra bàn phím hệ điều hành.
 - tests/Browser/pwa.cjs kiểm tra manifest, bộ nhớ đệm công khai, mất mạng, đăng xuất và nút quay lại. Chế độ HTTP chỉ mở cho URL loopback trùng với máy chủ thử.
 - Tám nhóm kiểm tra gồm tài khoản, tiến độ cơ thể, bữa ăn, tập luyện, thực đơn, trạng thái AI, giao diện và nhập liệu bất hợp lệ. Xem thêm các test Laravel trong tests/Feature, nhất là AuthTest, GeminiTest và RecognitionTest.
 

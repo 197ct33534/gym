@@ -15,6 +15,15 @@ class ProfileRequest extends FormRequest
         return $profile ? $this->user()->can('update', $profile) : $this->user()->can('create', UserProfile::class);
     }
 
+    protected function prepareForValidation(): void
+    {
+        foreach ($this->only('height_cm', 'initial_kg', 'target_kg', 'budget') as $field => $value) {
+            if (is_string($value)) {
+                $this->merge([$field => str_replace(',', '.', $value)]);
+            }
+        }
+    }
+
     public function rules(): array
     {
         $required = $this->user()->profile ? 'sometimes|required' : 'required';

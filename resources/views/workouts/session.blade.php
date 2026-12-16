@@ -4,6 +4,10 @@
 <p class="muted mt-2">{{ date('d/m/Y',strtotime($log->logged_on)) }} · {{ $log->started_at->timezone($log->timezone)->format('H:i') }} · {{ $log->timezone }}</p>
 <p class="my-4 text-lime-300">{{ $log->finished_at?'Đã hoàn tất':'Đang tập' }} · {{ $log->sets->count() }} hiệp đã lưu</p>
 @if(!$log->finished_at)
+<aside id="long-session" class="notice" role="status" hidden>
+Buổi tập đã kéo dài hơn 1 giờ. Nếu đã tập xong, hãy kiểm tra các hiệp và chốt buổi.
+<a href="#session-actions">Đến cuối buổi</a>
+</aside>
 <div class="timer-bar">
 <span>Đã tập <strong id="elapsed" data-start="{{ $log->started_at->timestamp }}" class="text-lime-300 tabular-nums"></strong></span>
 <span id="rest" class="tabular-nums text-amber-200">Chưa nghỉ</span>
@@ -33,6 +37,7 @@
 @elseif($sets->isEmpty())<p class="muted">Chưa ghi hiệp nào.</p>@endif
 </section>
 @endforeach
+<div id="session-actions"></div>
 @if(!$log->finished_at && $log->sets->isNotEmpty())
 <form method="post" action="/workouts/{{ $log->id }}/finish" data-confirm="Hoàn tất và khóa kết quả buổi tập?" data-accept="Hoàn tất">@csrf<button class="primary w-full">Hoàn tất buổi tập</button></form>
 @endif

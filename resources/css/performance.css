@@ -1,6 +1,6 @@
 .cover{display:grid;grid-template-columns:4fr 5fr;gap:30px;align-items:stretch}
 .cover>div:first-child{padding-block:5vw}
-.cover h1{font-weight:800;font-style:italic;font-size:clamp(68px,7.5vw,120px);line-height:.99;margin:32px 0}
+.cover h1{font-weight:800;font-style:italic;font-size:clamp(68px,7.5vw,120px);line-height:1.13;margin:32px 0}
 .cover em,.chapters .eyebrow{color:var(--accent)}
 .cover p:not(.eyebrow){max-width:420px;color:var(--muted);font-size:17px}
 .cover .primary{margin-top:28px;gap:22px;padding:15px 28px}
@@ -139,7 +139,18 @@
 
 .daypicker input[type=date]{height:44px}
 .daypicker a{min-height:44px}
-.hero-copy h2{max-width:56%;line-height:1.08}
+.hero-copy h2{max-width:56%;line-height:1.16}
+.food-query{position:relative;min-width:0}
+.food-query input{padding-right:54px}
+.food-query input::-webkit-search-cancel-button{appearance:none}
+.clear-query{position:absolute;right:1px;bottom:1px;color:var(--accent);width:48px;height:44px}
+.food-query:has(input:placeholder-shown) .clear-query{display:none}
+.photo-picker{position:relative;display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:10px}
+.photo-picker:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.photo-picker input[type=file]{position:absolute;inset:0;opacity:0;margin:0;max-width:none;width:100%;height:100%;cursor:pointer}
+.photo-name{color:#c1c5cb;font-size:13px;overflow-wrap:anywhere;min-width:0;flex:1;text-align:left}
+.photo-picker .field-error{order:1;flex-basis:100%}
+#session-actions{scroll-margin-top:120px}
 .habit-name{display:flex;gap:8px;align-items:center}
 .habit-grid,.diary-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .diary-columns{grid-template-columns: minmax(0,1fr) minmax(0,1.12fr);align-items:start}
@@ -150,6 +161,7 @@
 .nutrient-strip b{color:var(--ink)}
 .nutrient-strip span:first-child,.nutrient-strip span:first-child b{color:#ff754e}
 .catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--line);gap:1px;border:1px solid var(--line)}
+.catalog>:last-child:nth-child(odd){grid-column:1/-1;background:var(--panel)}
 .catalog>.tile{border:0;border-radius:0;padding:16px 22px}
 .catalog h2{font-size:23px;margin-top:8px}
 .catalog button{display:grid;place-items:center}
@@ -251,6 +263,7 @@ button[aria-pressed=true] svg{fill:currentColor}
     .set-number,.last-set{display:flex;align-items:center;gap:7px;grid-column:span 2}
     .set-editor b{line-height:1.4;margin:0;font-size:13px}
     .set-editor input{padding:6px}
+    input[type=number]{font-size:16px}
     .timer-bar{gap:6px;padding-inline:9px}
     #elapsed,#rest{font-size:15px}
     #stop-rest{padding-left:6px}

@@ -1,7 +1,7 @@
 <section id="add" class="panel space-y-4 scroll-mt-4">
 <div class="flex justify-between items-center gap-3"><h2>Ghi món</h2><a href="/foods/create">+ Tạo món riêng</a></div>
 <div class="flex items-end flex-wrap gap-3">
-<label class="grow">Tìm thực phẩm<input type="search" wire:model.live.debounce.250ms="query" placeholder="Tên món" maxlength="120"></label>
+<x-food-query label="Tìm thực phẩm" placeholder="Tên món"/>
 <button type="button" class="chip" wire:click="$toggle('favorites')" aria-pressed="{{ $favorites?'true':'false' }}"><x-icon name="star" :size="17"/> Yêu thích</button>
 </div>
 <div class="ingredient-options">
@@ -35,7 +35,7 @@
 @endif
 </div>
 @endforeach
-<div wire:ignore><label>Ảnh bữa ăn · tùy chọn<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><p class="muted">JPEG, PNG hoặc WebP · tối đa 5 MiB, 4096 × 4096 px. Ảnh mới thay ảnh cũ của bữa.</p></div>
+<div wire:ignore><label>Ảnh bữa ăn · tùy chọn<x-photo-input name="photo"/></label><p class="muted">JPEG, PNG hoặc WebP · tối đa 5 MiB, 4096 × 4096 px. Ảnh mới thay ảnh cũ của bữa.</p></div>
 @if(count($items))<button type="submit" wire:loading.attr="disabled" class="primary w-full">Lưu {{ count($items) }} món</button>
 @else<p class="muted">Chọn món bằng dấu + để nhập định lượng.</p>@endif
 </form>
