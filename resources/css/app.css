@@ -75,10 +75,15 @@ dialog{margin:auto;width:min(92%,410px);color:var(--ink);border-top:3px solid va
 dialog::backdrop{background:rgb(0 0 0 / .78)}
 #offline-notice{position:sticky;top:0;z-index:50;color:#ffd6be}
 [aria-invalid=true]{border-color:#fda4af}
-@supports selector(input::-webkit-datetime-edit){
-    input[type=date][data-display]:not(:focus)::-webkit-datetime-edit{display:none}
-    input[type=date][data-display]:not(:focus)::before{content:attr(data-display);flex:1}
+/* WebKit can ignore pseudo-elements on native date fields. Keep the real control tappable. */
+label[data-date-display]{display:grid;grid-template-columns:minmax(0,1fr)}
+label[data-date-display]>input{grid-area:2/1;min-width:0}
+label[data-date-display]>input:not(:focus){color:transparent;-webkit-text-fill-color:transparent}
+label[data-date-display]:not(:focus-within)::after{
+    content:attr(data-date-display);grid-area:2/1;align-self:center;justify-self:start;
+    pointer-events:none;position:relative;margin:7px 0 0 13px;color:var(--ink);font:500 15px var(--font-mono);
 }
+.daypicker label[data-date-display]::after{margin:0 0 0 4px;font-size:13px}
 .rail{background:var(--surface);border-bottom:1px solid var(--line);position:relative;z-index:20}
 .brandline,.identity,.identity a,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brandline{padding:10px 5%}

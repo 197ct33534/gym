@@ -56,11 +56,11 @@
 .weekline b,.consistency b{color:var(--ink);font:700 14px var(--font-mono)}
 .session-link{color:var(--done)}
 .energy{display:flex;align-items:center;gap:clamp(14px,2vw,30px);margin:8px 0 16px}
-.dial{position:relative;width:38%;max-width:146px;aspect-ratio:1;display:grid;place-items:center}
+.dial{container-type:inline-size;position:relative;width:38%;max-width:146px;aspect-ratio:1;display:grid;place-items:center}
 .dial svg{width:100%;position:absolute;inset:0;fill:none;stroke:#303338;stroke-width:8;transform:rotate(-90deg)}
 .dial circle+circle{stroke:var(--accent)}
 .dial div{text-align:center;line-height:1}
-.dial b{display:block;font:700 clamp(22px,2vw,32px) var(--font-mono);letter-spacing:-.045em}
+.dial b{display:block;font:700 min(26px,17cqi) var(--font-mono);letter-spacing:-.045em}
 .board small{font-size:12px;color:#a4a7ae;display:block}
 .dial small{font:600 10px var(--font-mono);letter-spacing:.15em}
 .energy strong{display:block;font:700 23px var(--font-mono);margin:1px 0 5px;letter-spacing:-.03em}
@@ -137,7 +137,6 @@
 }
 
 
-input[type=date][data-display]:not(:focus){display:flex;align-items:center;justify-content:space-between;gap:5px}
 .daypicker input[type=date]{height:44px}
 .daypicker a{min-height:44px}
 .hero-copy h2{max-width:56%;line-height:1.08}

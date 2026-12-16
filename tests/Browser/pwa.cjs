@@ -1,9 +1,10 @@
 const {chromium} = require('playwright-core');
 const assert = require('node:assert/strict');
 const {PWA_URL:base,PWA_EMAIL:email,PWA_PASSWORD:password,PWA_LOCAL_SELF_SIGNED:local} = process.env;
-assert(base?.startsWith('https://') && email && password, 'Provide HTTPS test URL and test account');
+const isolated = base && base === process.env.FIT_URL && /^http:\/\/127\.0\.0\.1:\d+$/.test(base);
+assert((base?.startsWith('https://') || isolated) && email && password, 'Provide HTTPS test URL and test account');
 (async()=>{
-    const context=await chromium.launchPersistentContext('',{channel:'chrome',headless:true,viewport:{width:360,height:820},
+    const context=await chromium.launchPersistentContext('',{channel:isolated ? undefined : 'chrome',headless:true,viewport:{width:360,height:820},
         args:local==='1' && new URL(base).hostname==='127.0.0.1'?['--ignore-certificate-errors']:[]});
     try {
 
@@ -18,7 +19,7 @@ assert(base?.startsWith('https://') && email && password, 'Provide HTTPS test UR
         const manifest=await client.send('Page.getAppManifest');
         assert.equal(JSON.parse(manifest.data).display,'standalone');
         assert.deepEqual((await client.send('Page.getInstallabilityErrors')).installabilityErrors,[]);
-        console.log('HTTPS manifest and installability OK');
+        console.log('Manifest and installability OK');
         await page.fill('[name=email]',email);
         await page.fill('[name=password]',password);
         await page.click('button.primary');

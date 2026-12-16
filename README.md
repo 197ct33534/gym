@@ -1,5 +1,9 @@
 # FIT90 · Sprint 9
 
+## Kiểm thử trình duyệt
+
+Xem [hướng dẫn chạy desktop, Android, iPhone và PWA](tests/Agents/README.md). Trên Windows, chạy `npm run test:agents -- -Install` lần đầu và `npm run test:agents` để kiểm tra lại. Bộ test dùng SQLite tạm, không cần tài khoản người dùng thật.
+
 ## Chọn nhà cung cấp AI
 
 Cấu hình trong .env bằng AI_PROVIDER=gemini, GEMINI_API_KEY, GEMINI_COACH_MODEL và GEMINI_VISION_MODEL. Hai model mặc định là gemini-3.5-flash-lite. FIT90 gọi [Gemini generateContent](https://ai.google.dev/api/generate-content) phía máy chủ. Không dùng tiền tố VITE_ cho khóa. Để dùng OpenAI theo hướng dẫn Sprint 7–8, chọn AI_PROVIDER=openai và cấu hình khóa OpenAI. Chỉ nhà cung cấp đã chọn nhận yêu cầu. Job đang chờ bị từ chối nếu đổi nhà cung cấp.

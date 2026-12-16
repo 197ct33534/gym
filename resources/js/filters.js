@@ -16,14 +16,15 @@ if (query) {
 }
 
 function dateLabel(input) {
-    input.dataset.display = input.value ? input.value.split('-').reverse().join('/') : 'dd/mm/yyyy';
+    const label = input.closest('label');
+    if (label) label.dataset.dateDisplay = input.value ? input.value.split('-').reverse().join('/') : 'dd/mm/yyyy';
 }
-document.querySelectorAll('input[type=date]').forEach(dateLabel);
+const refreshDates = () => document.querySelectorAll('input[type=date]').forEach(dateLabel);
+refreshDates();
+window.addEventListener('pageshow', refreshDates);
 document.addEventListener('input', event => {
     if (event.target.type === 'date') dateLabel(event.target);
 });
 document.addEventListener('livewire:init', () => {
-    window.Livewire.hook('morph.updated', ({el}) => {
-        if (el.matches('input[type=date]')) dateLabel(el);
-    });
+    window.Livewire.hook('morphed', refreshDates);
 });

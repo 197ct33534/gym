@@ -8,24 +8,24 @@
 <div class="energy">
 <div class="dial">
 <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="{{ $energy?min(100,100*$totals['kcal']/$energy):0 }} 100"/></svg>
-<div><b>{{ number_format($totals['kcal'],0,',','.') }}</b><small>KCAL</small></div>
+<div><b>{{ \App\Support\NutritionDisplay::number($totals['kcal']) }}</b><small>KCAL</small></div>
 </div>
 <div>
 <p class="muted">Mục tiêu ngày</p>
 <strong>{{ $energy?number_format($energy,0,',','.').' kcal':'Chưa đặt mục tiêu' }}</strong>
-@if($energy)<p class="delta">{{ $remaining['kcal']<0?'Vượt mốc':($remaining['kcal']==0?'Đạt mốc':'Còn lại') }} {{ $remaining['kcal']!=0?abs($remaining['kcal']).' kcal':'' }}</p>
+@if($energy)<p class="delta">{{ $remaining['kcal']<0?'Vượt mốc':($remaining['kcal']==0?'Đạt mốc':'Còn lại') }} {{ $remaining['kcal']!=0?\App\Support\NutritionDisplay::number(abs($remaining['kcal'])).' kcal':'' }}</p>
 <small>Khoảng {{ (float)$goal->kcal_min }}–{{ (float)$goal->kcal_max }} kcal</small>@endif
 </div>
 </div>
 @foreach(['protein_g'=>'Protein','carbs_g'=>'Carb','fat_g'=>'Chất béo'] as $key=>$label)
 @php($target=$targets[$key])
 <div class="macro-line">
-<div><span>{{ $label }}</span><b>{{ $totals[$key] }} <small>{{ $target!==null?'/ '.$target:'' }} g</small></b></div>
+<div><span>{{ $label }}</span><b>{{ \App\Support\NutritionDisplay::number($totals[$key]) }} <small>{{ $target!==null?'/ '.$target:'' }} g</small></b></div>
 @if($target)<progress aria-label="{{ $label }}" value="{{ min($target,$totals[$key]) }}" max="{{ $target }}"></progress>
 @else<div class="no-target" title="Chưa đặt mục tiêu"></div>@endif
 </div>
 @endforeach
-@if($goal)<small class="protein-note">Đạm {{ (float)$goal->protein_min }}–{{ (float)$goal->protein_max }} g · {{ $remaining['protein_g']<0?'vượt':'còn' }} {{ abs($remaining['protein_g']) }} g</small>@else<a href="/goals?date={{ $date }}">Chưa đặt mục tiêu · Mở mục tiêu →</a>@endif
+@if($goal)<small class="protein-note">Đạm {{ (float)$goal->protein_min }}–{{ (float)$goal->protein_max }} g · {{ $remaining['protein_g']<0?'vượt':'còn' }} {{ \App\Support\NutritionDisplay::number(abs($remaining['protein_g'])) }} g</small>@else<a href="/goals?date={{ $date }}">Chưa đặt mục tiêu · Mở mục tiêu →</a>@endif
 @if($estimated)<p class="muted">Tổng có món ước tính.</p>@endif
 </section>
 <section class="tile consistency">
