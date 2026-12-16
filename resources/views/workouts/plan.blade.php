@@ -33,7 +33,7 @@ $lines=old('lines',$plan?->lines->map(fn($line)=>$line->only(array_keys($blank))
 <button class="primary">Lưu lịch</button>
 </form>
 @if($plan)
-<form method="post" action="/workout-plans/{{ $plan->id }}" onsubmit="return confirm('Bỏ buổi này khỏi lịch tuần?')">@csrf @method('DELETE')<button class="text-red-300">Chuyển thành ngày nghỉ</button></form>
+<form method="post" action="/workout-plans/{{ $plan->id }}" data-confirm="Bỏ buổi này khỏi lịch tuần?" data-accept="Bỏ buổi">@csrf @method('DELETE')<button class="text-red-300">Chuyển thành ngày nghỉ</button></form>
 @endif
 @livewireScripts
 @endif

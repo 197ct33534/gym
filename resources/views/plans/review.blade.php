@@ -1,6 +1,6 @@
 <x-shell title="Xác nhận bữa ăn">
 <a href="/meal-plans/{{ $menu->id }}#day-{{ $day_offset }}">← Quay lại thực đơn</a>
-<h1>{{ $label }} · {{ $date }}</h1>
+<h1>{{ $label }} · {{ date('d/m/Y',strtotime($date)) }}</h1>
 <p class="muted my-4">Chỉnh lại lượng đã ăn. Các dòng đã ghi trước đó không xuất hiện và không bị thay thế.</p>
 @if($lines->isEmpty())<a href="/diary?date={{ $date }}#{{ $slot }}">Không còn dòng cần ghi · Mở nhật ký</a>
 @else

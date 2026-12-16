@@ -24,7 +24,10 @@ class FoodTest extends TestCase
         $this->actingAs(User::factory()->create())->get('/foods')->assertOk();
         $this->get('/foods/create')->assertOk();
         $this->getJson('/api/v1/foods?q=uc%20ga')->assertJsonPath('data.0.name', 'Ức gà');
-        Livewire::test(FoodSearch::class)->set('query', 'ỨC GÀ')->assertSee('Ức gà')->call('toggle', $food->id)->set('favorites', true)->assertSee('Ức gà');
+        Livewire::test(FoodSearch::class)->set('query', 'ỨC GÀ')->assertSee('Ức gà')
+            ->assertSee('https://fdc.nal.usda.gov/food-search?query=171477')
+            ->assertSee($food->nutrition->source_ref)
+            ->call('toggle', $food->id)->set('favorites', true)->assertSee('Ức gà');
         $this->getJson('/api/v1/foods?favorite=1')->assertJsonCount(1, 'data');
         $this->deleteJson('/api/v1/foods/'.$food->id.'/favorite')->assertNoContent();
         $this->deleteJson('/api/v1/foods/'.$food->id)->assertForbidden();

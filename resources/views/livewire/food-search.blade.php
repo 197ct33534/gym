@@ -12,7 +12,11 @@
 <p class="muted">{{ $food->preparation }} · {{ (float)$food->nutrition->basis_qty }} {{ $food->base_unit }}</p>
 <x-macros :data="$food->nutrition"/>
 <p class="muted">1 {{ $food->serving_label }} = {{ (float)$food->serving_size }} {{ $food->base_unit }}</p>
-@if($food->fdc_id)<a class="text-sm" href="{{ $food->nutrition->source_ref }}" target="_blank" rel="noopener">{{ $food->source }} ↗</a>
+@if($food->fdc_id)
+<div class="flex flex-wrap gap-x-4">
+<a class="text-sm" href="{{ $food->nutrition->source_ref }}" target="_blank" rel="noopener noreferrer">{{ $food->source }} ↗</a>
+<a class="text-sm muted" href="https://fdc.nal.usda.gov/food-search?query={{ $food->fdc_id }}" target="_blank" rel="noopener noreferrer">Tra mã FDC ↗</a>
+</div>
 @else<p class="muted">Nguồn · {{ $food->source }}</p><a href="/foods/{{ $food->id }}/edit">Sửa món</a>@endif
 </article>
 @empty<p>Không tìm thấy món phù hợp.</p>@endforelse

@@ -17,6 +17,7 @@ function showError(input, message) {
         requestAnimationFrame(() => {
             firstInvalid.closest('details')?.setAttribute('open','');
             firstInvalid.focus();
+            if (firstInvalid.closest('.set-editor')) firstInvalid.scrollIntoView({block:'center'});
             firstInvalid = null;
         });
     }
@@ -37,6 +38,7 @@ function invalidMessage(field) {
         return field.tagName === 'SELECT' ? 'Hãy chọn một mục.' : 'Vui lòng điền trường này.';
     }
     if (field.type === 'email') return 'Địa chỉ email không hợp lệ.';
+    if (field.type === 'date' && v.stepMismatch && field.name === 'week_start') return 'Hãy chọn ngày thứ hai đầu tuần.';
     if (field.type === 'date') return 'Ngày nằm ngoài khoảng cho phép.';
     if (v.rangeUnderflow) return Number(field.min) > 0 && Number(field.min) < 0.01
         ? 'Vui lòng nhập số lớn hơn 0.' : 'Giá trị tối thiểu là ' + Number(field.min).toLocaleString('vi-VN') + '.';

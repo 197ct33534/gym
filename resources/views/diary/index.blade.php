@@ -20,18 +20,19 @@
 <x-macros :data="$item"/></summary>
 @if($item->ranges)<x-ranges :ranges="$item->ranges"/>@endif
 <p class="muted">{{ $item->conversion['preparation'] }} · {{ $item->conversion['source'] }} · {{ (float)$item->base_qty }} {{ $item->conversion['base_unit'] }}</p>
-<form method="post" class="flex flex-wrap gap-2 items-end" action="/items/{{ $item->id }}">
+<form method="post" data-portion data-base="{{ $item->conversion['base_unit'] }}" data-serving="{{ $item->conversion['serving_size'] }}" data-density="{{ $item->conversion['density_g_ml']??null }}" class="flex flex-wrap gap-2 items-end" action="/items/{{ $item->id }}">
 @csrf @method('PATCH')
 <label class="w-28">Lượng<input name="amount" type="number" min="0.000001" step="0.000001" required value="{{ (float)$item->amount }}"></label>
 <label>Đơn vị<select name="unit"><x-units :conversion="$item->conversion" :current="$item->unit"/></select></label>
 <button class="chip">Cập nhật</button>
+<output class="muted w-full" aria-live="polite"></output>
 </form>
-<form method="post" action="/items/{{ $item->id }}" onsubmit="return confirm('Xóa dòng nhật ký này?')">@csrf @method('DELETE')<button class="text-red-300">Xóa món</button></form>
+<form method="post" action="/items/{{ $item->id }}" data-confirm="Xóa dòng nhật ký này?" data-accept="Xóa">@csrf @method('DELETE')<button class="text-red-300">Xóa món</button></form>
 </details>
 @empty<p class="muted">Chưa ghi món.</p>@endforelse
 @if($meal?->photo_url)
 <a href="{{ $meal->photo_url }}" target="_blank"><img class="rounded-xl max-h-48" src="{{ $meal->photo_url }}" alt="Ảnh {{ $name }}"></a>
-<form method="post" action="/meals/{{ $meal->id }}/photo" onsubmit="return confirm('Xóa ảnh bữa ăn?')">@csrf @method('DELETE')<button class="text-red-300">Xóa ảnh</button></form>
+<form method="post" action="/meals/{{ $meal->id }}/photo" data-confirm="Xóa ảnh bữa ăn?" data-accept="Xóa">@csrf @method('DELETE')<button class="text-red-300">Xóa ảnh</button></form>
 @endif
 </section>
 @endforeach

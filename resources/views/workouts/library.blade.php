@@ -16,7 +16,7 @@
 @if($exercise->user_id)
 <details><summary class="cursor-pointer py-3 text-lime-300">Sửa bài</summary>
 @include('workouts.exercise-form')
-<form method="post" action="/exercises/{{ $exercise->id }}" onsubmit="return confirm('Xóa bài tập riêng này?')">@csrf @method('DELETE')<button class="text-red-300">Xóa bài</button></form></details>
+<form method="post" action="/exercises/{{ $exercise->id }}" data-confirm="Xóa bài tập riêng này?" data-accept="Xóa">@csrf @method('DELETE')<button class="text-red-300">Xóa bài</button></form></details>
 @endif
 </article>
 @endforeach

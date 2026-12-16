@@ -43,6 +43,6 @@
 @endforeach
 <details><summary class="cursor-pointer py-3">Quản lý thực đơn</summary>
 <form method="post" action="/meal-plans/{{ $plan->id }}">@csrf @method('PATCH')<x-field label="Tên thực đơn" name="title" :value="$plan->title" maxlength="100" required/><button class="chip mt-3">Đổi tên</button></form>
-<form method="post" action="/meal-plans/{{ $plan->id }}" onsubmit="return confirm('Ẩn thực đơn tuần này? Nhật ký sẽ được giữ nguyên.')">@csrf @method('DELETE')<button class="text-red-300">Xóa thực đơn</button></form>
+<form method="post" action="/meal-plans/{{ $plan->id }}" data-confirm="Ẩn thực đơn tuần này? Nhật ký sẽ được giữ nguyên." data-accept="Ẩn thực đơn">@csrf @method('DELETE')<button class="text-red-300">Xóa thực đơn</button></form>
 </details>
 </x-shell>

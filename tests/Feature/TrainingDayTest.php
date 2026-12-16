@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Queries\TrainingMatrix;
 use Database\Seeders\ExerciseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -26,10 +27,18 @@ class TrainingDayTest extends TestCase
         $this->postJson('/api/v1/workouts/'.$log.'/sets', ['position' => 1, 'set_no' => 1, 'reps' => 10, 'load_kg' => 0, 'rest_seconds' => 0])->assertCreated();
         $this->getJson($api)->assertJsonPath('data.training.week_completed', 0)->assertJsonPath('data.training.active_id', $log);
         $this->travel(1)->day();
-        $this->getJson($api)->assertJsonPath('data.training.active_id', $log)->assertJsonCount(0, 'data.training.sessions');
+        $this->getJson($api)->assertJsonPath('data.training.active_id', $log)->assertJsonCount(0, 'data.training.sessions')->assertJsonPath('data.training.active_date', '2026-12-14');
+        $this->get('/dashboard')->assertSee('14/12/2026')->assertSee('Tiếp tục buổi đang tập');
         $this->postJson('/api/v1/workouts/'.$log.'/finish')->assertOk();
         $this->deleteJson('/api/v1/workout-plans/'.$id)->assertNoContent();
-        $this->getJson($api.'?date=2026-12-14')->assertJsonPath('data.training.completed', 1)->assertJsonPath('data.training.plan.id', $id);
+        $this->getJson($api.'?date=2026-12-14')->assertJsonPath('data.training.completed', 1)->assertJsonPath('data.training.plan.id', $id)->assertJsonPath('data.training.plan_completed', true);
+        $matrix = app(TrainingMatrix::class)->read($user, '2026-12-17');
+        $this->assertCount(90, $matrix['cells']);
+        $this->assertSame(1, $matrix['count']);
+        $this->assertSame('empty', $matrix['cells']['2026-12-13']);
+        $this->assertSame('done', $matrix['cells']['2026-12-14']);
+        $this->assertSame('planned', $matrix['cells']['2026-12-15']);
+        $this->assertSame('future', $matrix['cells']['2026-12-16']);
         $this->getJson($api.'?date=2026-12-17')->assertJsonPath('data.training.plan', null)->assertJsonPath('data.training.scheduled', true)->assertJsonPath('data.training.week_completed', 1);
         $this->getJson($api.'?date=2026-12-21')->assertJsonPath('data.training.week_completed', 0);
         $this->deleteJson('/api/v1/workouts/'.$log)->assertNoContent();

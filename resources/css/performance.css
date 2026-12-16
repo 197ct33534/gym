@@ -179,7 +179,14 @@ button[aria-pressed=true] svg{fill:currentColor}
 .exercise-block h2+p{margin:7px 0}
 .exercise-block details{font-size:14px}
 .set-editor{display:grid;grid-template-columns:.6fr 1.15fr repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;background:var(--panel);padding:15px;margin-top:12px}
-.set-editor span,.set-editor label{font-size:13px;white-space:nowrap;color:#bbc0c6}
+.set-editor :is(.set-number,.last-set) span,.set-editor label{font-size:13px;color:#bbc0c6}
+.set-editor .field-error{white-space:normal;overflow-wrap:anywhere;line-height:1.4;font-size:12px}
+.set-editor:has(.field-error){align-items:start}
+.set-editor:has(.field-error) button{margin-top:27px}
+.set-editor input{scroll-margin-top:120px}
+[data-trend]{contain:inline-size;overflow:clip;max-width:100%}
+.chip.bg-lime-300:hover{color:var(--on-accent)}
+.catalog button[aria-pressed=true] svg{fill:currentColor}
 .set-editor b{display:block;margin-top:7px;font:550 15px/46px var(--font-mono)}
 .set-editor button{min-height:46px}
 .set-editor button span{color:inherit}

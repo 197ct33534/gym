@@ -17,5 +17,5 @@
 <x-field :name="$key" :label="$label" :value="$food?->nutrition?->$key ?? ($key==='basis_qty'?100:null)" type="number" :min="$key==='basis_qty'?'0.000001':'0'" :step="$key==='basis_qty'?'0.000001':'0.001'" required/>
 @endforeach
 </div><button class="primary">Lưu món</button></form>
-@if($food)<form method="post" action="/foods/{{ $food->id }}" class="mt-6" onsubmit="return confirm('Xóa món này khỏi kho?')">@csrf @method('DELETE')<button class="text-red-300">Xóa khỏi kho</button></form>@endif
+@if($food)<form method="post" action="/foods/{{ $food->id }}" class="mt-6" data-confirm="Xóa món này khỏi kho?" data-accept="Xóa">@csrf @method('DELETE')<button class="text-red-300">Xóa khỏi kho</button></form>@endif
 </x-shell>

@@ -38,7 +38,7 @@
 <p class="tile">AI Coach hiện chưa khả dụng. Bạn vẫn có thể xem lịch sử, <a href="/dashboard">tổng quan</a> và <a href="/workout-plans">lịch tập</a>.</p>
 @endif
 @if($thread)
-<form method="post" action="/conversations/{{ $thread->id }}" onsubmit="return confirm('Xóa vĩnh viễn hội thoại và toàn bộ tin nhắn?')">@csrf @method('DELETE')<button class="text-red-300">Xóa hội thoại</button></form>
+<form method="post" action="/conversations/{{ $thread->id }}" data-confirm="Xóa vĩnh viễn hội thoại và toàn bộ tin nhắn?" data-accept="Xóa">@csrf @method('DELETE')<button class="text-red-300">Xóa hội thoại</button></form>
 @endif
 </section>
 <aside class="tile min-w-0 self-start"><h2>Lịch sử</h2>

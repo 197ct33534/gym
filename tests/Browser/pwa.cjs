@@ -42,6 +42,7 @@ assert(base?.startsWith('https://') && email && password, 'Provide HTTPS test UR
         }
         assert(await page.evaluate(()=>fetch('/api/v1/conversations').then(()=>false,()=>true)));
         await context.setOffline(false);
+        await page.setViewportSize({width:360,height:820});
         await page.goto(base+'/profile');
         await page.click('#menu-trigger');
         await page.click('form[action="/logout"] button');

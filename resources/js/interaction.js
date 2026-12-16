@@ -15,9 +15,10 @@ if (trigger) {
 }
 const dialog = document.querySelector('#confirm-action');
 let target;
+let confirmed;
 document.addEventListener('submit', event => {
     const form = event.target;
-    if (!form.dataset.confirm || event.defaultPrevented) return;
+    if (form === confirmed || !form.dataset.confirm || event.defaultPrevented) return;
     event.preventDefault();
     target = form;
     dialog.querySelector('p').textContent = form.dataset.confirm;
@@ -28,8 +29,12 @@ dialog.querySelector('[data-dismiss]').onclick = () => dialog.close();
 dialog.querySelector('[data-accept]').onclick = () => {
     dialog.close();
     if (!navigator.onLine) return;
-    delete target.dataset.confirm;
-    target.requestSubmit();
+    confirmed = target;
+    try {
+        confirmed.requestSubmit();
+    } finally {
+        confirmed = null;
+    }
 };
 
 document.querySelectorAll('[data-question]').forEach(button => {

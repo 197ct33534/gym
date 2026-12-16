@@ -43,7 +43,7 @@
 <label>{{ $field==='kg'?'Cân nặng (kg)':'Vòng bụng (cm)' }}<input type="number" name="{{ $field }}" min="0.01" max="999.99" step="0.01" value="{{ $row->$field }}" required></label>
 <button class="chip">Cập nhật</button>
 </form>
-<form method="post" action="/progress/{{ $relation }}/{{ $row->id }}" onsubmit="return confirm('Xóa số đo này?')">
+<form method="post" action="/progress/{{ $relation }}/{{ $row->id }}" data-confirm="Xóa số đo này?" data-accept="Xóa">
 @csrf @method('DELETE')
 <button class="text-red-300">Xóa {{ $field==='kg'?'cân nặng':'vòng bụng' }}</button>
 </form>

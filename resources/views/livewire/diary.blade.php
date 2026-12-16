@@ -25,9 +25,12 @@
 <div class="flex justify-between items-center gap-2"><strong>{{ $food?->name ?? 'Món không còn khả dụng' }}</strong><button type="button" class="text-red-300" wire:click="remove({{ $i }})">Bỏ</button></div>
 @if($food)
 <input type="hidden" name="items[{{ $i }}][food_id]" value="{{ $food->id }}">
+<div data-portion data-base="{{ $food->base_unit }}" data-serving="{{ $food->serving_size }}" data-density="{{ $food->density_g_ml }}">
 <div class="grid grid-cols-2 gap-3">
 <label>Lượng<input required type="number" min="0.000001" step="0.000001" wire:model="items.{{ $i }}.amount" name="items[{{ $i }}][amount]" value="{{ $row['amount'] }}"></label>
 <label>Đơn vị<select wire:model="items.{{ $i }}.unit" name="items[{{ $i }}][unit]"><x-units :conversion="$food" :current="$row['unit']"/></select></label>
+</div>
+<output class="muted block mt-2" aria-live="polite"></output>
 </div>
 @endif
 </div>

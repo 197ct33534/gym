@@ -9,8 +9,9 @@
 @elseif(!empty($training['next_start']))<p>Lịch tiếp theo áp dụng từ {{ date('d/m/Y',strtotime($training['next_start'])) }}.</p>
 @endif
 @if($training['active_id'])
+<p class="mb-2 text-sm break-words">Đang tập · {{ $training['active_title'] }} · {{ date('d/m/Y',strtotime($training['active_date'])) }}</p>
 <a class="primary" href="/workouts/{{ $training['active_id'] }}">Tiếp tục buổi đang tập <x-icon name="arrow" :size="17"/></a>
-@elseif($date===$today && $plan && !$training['completed'])
+@elseif($date===$today && $plan && !$training['plan_completed'])
 <form method="post" action="/workouts" data-confirm="Bắt đầu buổi {{ $plan['title'] }} hôm nay?" data-accept="Bắt đầu">@csrf<input type="hidden" name="workout_plan_id" value="{{ $plan['id'] }}"><button class="primary">Bắt đầu tập <x-icon name="arrow" :size="17"/></button></form>
 @else
 <a class="primary" href="/workout-plans">Xem lịch tuần <x-icon name="arrow" :size="17"/></a>
@@ -21,6 +22,7 @@
 <a href="/workout-plans">Lịch tuần <x-icon name="right" :size="15"/></a>
 </div>
 @foreach($training['sessions'] as $session)
+@continue($session['id']===$training['active_id'])
 <a class="session-link" href="/workouts/{{ $session['id'] }}">{{ $session['completed']?'Đã hoàn tất':'Đang tập' }} · {{ $session['title'] }} · {{ $session['sets'] }} hiệp →</a>
 @endforeach
 </section>

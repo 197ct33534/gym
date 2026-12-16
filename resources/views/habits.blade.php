@@ -31,7 +31,7 @@
 </div>
 <button class="chip">Cập nhật</button>
 </form>
-<form method="post" action="/tracking/water/{{ $entry->id }}" onsubmit="return confirm('Xóa lần uống này?')">@csrf @method('DELETE')<button class="text-red-300">Xóa lần uống</button></form>
+<form method="post" action="/tracking/water/{{ $entry->id }}" data-confirm="Xóa lần uống này?" data-accept="Xóa">@csrf @method('DELETE')<button class="text-red-300">Xóa lần uống</button></form>
 </details>
 @empty<p class="muted">Chưa ghi lần uống nào.</p>@endforelse
 </section>
@@ -47,7 +47,7 @@
 </div>
 <button class="primary">Lưu thời gian</button>
 </form>
-@if($record)<form action="/tracking/habits/{{ $record->id }}" method="post" onsubmit="return confirm('Xóa thời gian ngủ và vận động hôm này?')">@csrf @method('DELETE')<button class="text-red-300">Xóa bản ghi thời gian</button></form>@endif
+@if($record)<form action="/tracking/habits/{{ $record->id }}" method="post" data-confirm="Xóa thời gian ngủ và vận động ngày {{ date('d/m/Y',strtotime($date)) }}?" data-accept="Xóa">@csrf @method('DELETE')<button class="text-red-300">Xóa bản ghi thời gian</button></form>@endif
 </section>
 </div><x-training-day :training="$training" :date="$date" :today="$today"/>
 </x-shell>
