@@ -1,5 +1,6 @@
 """Regression checks in two exact Chrome mobile viewports, with a simulated keyboard inset."""
 import os
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -54,6 +55,8 @@ def test_size(browser, width, height):
     p.fill("[name=email]", "desktop@example.test")
     p.fill("[name=password]", os.environ["FIT_PASS"])
     submit("button.primary")
+    go("/")
+    shot("landing")
     go("/dashboard")
     print("Verified viewport", width, height, flush=True)
     shot("dashboard")
@@ -108,6 +111,22 @@ def test_size(browser, width, height):
     expect(p.locator(".photo-name")).to_have_text("Chưa chọn ảnh")
     p.set_input_files("[name=avatar]", "public/icons/fit90-192-v2.png")
     expect(p.locator(".photo-name")).to_have_text("fit90-192-v2.png")
+    go("/habits")
+    time = p.locator('form[action="/tracking/water"] [name=drank_at]')
+    expect(time).to_have_attribute("type", "text")
+    expect(time).to_have_value(re.compile(r"[0-2][0-9]:[0-5][0-9]"))
+    time.fill("2460")
+    p.fill('form[action="/tracking/water"] [name=volume_ml]', "200")
+    tap('form[action="/tracking/water"] button')
+    expect(p.locator(".field-error")).to_contain_text("23:59")
+    time.fill("")
+    time.press_sequentially("1501")
+    expect(time).to_have_value("15:01")
+    shot("water")
+    submit('form[action="/tracking/water"] button')
+    row = p.locator("main details").filter(has_text="15:01").first
+    row.locator("summary").tap()
+    expect(row.locator("[name=drank_at]")).to_have_value("15:01")
     go("/workout-plans")
     tap('form[action="/workouts"] button')
     accept = "dialog button[data-accept]"
@@ -122,13 +141,15 @@ def test_size(browser, width, height):
     entry = p.locator("[name=reps]").first
     entry.tap()
     viewport(300)
+    cdp.send("Input.imeSetComposition", {"text": "12", "selectionStart": 2, "selectionEnd": 2})
     cdp.send("Input.insertText", {"text": "12"})
     expect(entry).to_have_value("12")
     p.wait_for_timeout(300)
     rect = entry.bounding_box()
     timer = p.locator(".timer-bar").bounding_box()
     assert timer["y"] + timer["height"] <= rect["y"] and rect["y"] + rect["height"] <= height-300, (timer, rect)
-    shot("reduced-height")
+    p.screenshot(path=out / f"{width}x{height}-reduced-height.png", scale="css",
+                 clip={"x": 0, "y": 0, "width": width, "height": height-300})
     viewport()
     tap("button.text-red-300")
     submit(accept)

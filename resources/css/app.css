@@ -25,7 +25,7 @@
 }
 @layer base{
     body{background:var(--surface);color:var(--ink);font:500 15px/1.55 var(--font-sans);font-variant-numeric:tabular-nums;min-height:100dvh}
-    h1,h2,h3{font:700 25px/1.16 var(--font-display);letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:anywhere}
+    h1,h2,h3{font:700 25px/1.22 var(--font-display);letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:anywhere}
     h1{font-size:clamp(36px,4vw,54px);letter-spacing:-.025em;margin-bottom:20px}
     h3{font-size:20px}
     a,button,summary{cursor:pointer;min-height:44px;font-weight:650;transition:background-color .12s ease-out,color .12s ease-out,border-color .12s ease-out}
@@ -38,7 +38,7 @@
     svg{flex-shrink:0}
     label{display:block;color:var(--ink);font-size:14px;font-weight:600}
     input,select,textarea{margin-top:7px;display:block;background:var(--surface);min-height:46px;width:100%;border:1px solid #52565e;border-radius:3px;padding:10px 12px;font-size:16px;color:var(--ink);font-weight:500}
-    input[type=number],input[type=date],input[type=time]{font-family:var(--font-mono);font-size:15px}
+    input[type=number],input[type=date],input[type=time],input[name=drank_at]{font-family:var(--font-mono);font-size:15px}
     input[type=checkbox],input[type=radio]{display:inline-block;vertical-align:middle;margin:0 6px 0 0;min-height:20px;width:20px;height:20px}
     label:has(input:is([type=checkbox],[type=radio])){min-height:44px;padding-block:10px}
     input::file-selector-button{color:var(--accent);margin-right:10px;cursor:pointer}

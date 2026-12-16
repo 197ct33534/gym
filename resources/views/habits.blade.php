@@ -13,7 +13,7 @@
 <input type="hidden" name="logged_on" value="{{ $date }}">
 <input type="hidden" name="request_uuid" value="{{ \Illuminate\Support\Str::uuid() }}">
 <div class="grid grid-cols-2 gap-3">
-<label>Giờ uống<input type="time" name="drank_at" value="{{ old('drank_at',$time) }}" required></label>
+<label>Giờ uống (24h)<x-water-time :value="old('drank_at',$time)"/></label>
 <label>Lượng (ml)<input name="volume_ml" type="number" inputmode="numeric" min="1" max="100000" required value="{{ old('volume_ml') }}"></label>
 </div>
 <button class="primary">Thêm lần uống</button>
@@ -26,7 +26,7 @@
 @csrf @method('PATCH')
 <div class="fields">
 <label>Ngày uống<input type="date" name="logged_on" value="{{ $date }}" max="{{ $today }}" required></label>
-<label>Giờ uống · {{ $entry->timezone }}<input type="time" name="drank_at" value="{{ $local }}" required></label>
+<label>Giờ uống (24h) · {{ $entry->timezone }}<x-water-time :value="$local"/></label>
 <label>Lượng (ml)<input type="number" name="volume_ml" value="{{ $entry->volume_ml }}" min="1" max="100000" required></label>
 </div>
 <button class="chip">Cập nhật</button>

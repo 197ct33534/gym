@@ -1,13 +1,18 @@
+function errorAnchor(input) {
+    return input.type === 'checkbox' ? input.closest('label') ?? input : input;
+}
+
 let errorCount = 0;
 let firstInvalid;
 function showError(input, message) {
-    let error = input.nextElementSibling;
+    const anchor = errorAnchor(input);
+    let error = anchor.nextElementSibling;
     if (!error?.matches('.field-error')) {
         error = document.createElement('span');
         error.className = 'field-error block text-sm text-red-300 mt-2';
         error.id = 'error-' + (++errorCount);
         error.setAttribute('role','alert');
-        input.after(error);
+        anchor.after(error);
     }
     error.textContent = message;
     input.setAttribute('aria-invalid','true');
@@ -23,17 +28,21 @@ function showError(input, message) {
     }
 }
 function clearError(input) {
-    if (!input.nextElementSibling?.matches('.field-error')) return;
-    input.nextElementSibling.remove();
+    const error = errorAnchor(input).nextElementSibling;
+    if (!error?.matches('.field-error')) return;
+    error.remove();
     input.removeAttribute('aria-invalid');
     input.removeAttribute('aria-errormessage');
 }
 
 function invalidMessage(field) {
     const v = field.validity;
+    if (field.name === 'drank_at') return 'Nhập giờ từ 00:00 đến 23:59, ví dụ 15:01.';
     if (v.patternMismatch && field.inputMode === 'decimal') return 'Nhập số với tối đa 2 chữ số sau dấu phẩy.';
     if (v.badInput) return 'Vui lòng nhập giá trị hợp lệ.';
     if (v.valueMissing) {
+        if (field.name === 'question') return 'Vui lòng nhập câu hỏi.';
+        if (field.name === 'consent') return 'Vui lòng đồng ý trước khi gửi cho AI.';
         if (field.type === 'checkbox') return 'Hãy đánh dấu ô xác nhận để tiếp tục.';
         if (field.type === 'file') return 'Hãy chọn tệp trước khi gửi.';
         return field.tagName === 'SELECT' ? 'Hãy chọn một mục.' : 'Vui lòng điền trường này.';
@@ -54,7 +63,11 @@ document.addEventListener('invalid', event => {
     showError(event.target, invalidMessage(event.target));
 }, true);
 document.addEventListener('input', event => {
-    clearError(event.target);
+    const field = event.target;
+    if (field.name === 'drank_at' && /^\d{3,4}$/.test(field.value) && !event.inputType?.startsWith('delete')) {
+        field.value = field.value.slice(0, 2) + ':' + field.value.slice(2);
+    }
+    clearError(field);
     if (event.target.closest('#record') && ['kg','waist_cm'].includes(event.target.name)) {
         clearError(document.querySelector('#record [name=kg]'));
     }

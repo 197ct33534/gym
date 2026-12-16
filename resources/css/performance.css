@@ -1,6 +1,6 @@
 .cover{display:grid;grid-template-columns:4fr 5fr;gap:30px;align-items:stretch}
 .cover>div:first-child{padding-block:5vw}
-.cover h1{font-weight:800;font-style:italic;font-size:clamp(68px,7.5vw,120px);line-height:1.13;margin:32px 0}
+.cover h1{font-weight:800;font-style:italic;font-size:clamp(68px,7.5vw,120px);line-height:1.23;margin:32px 0}
 .cover em,.chapters .eyebrow{color:var(--accent)}
 .cover p:not(.eyebrow){max-width:420px;color:var(--muted);font-size:17px}
 .cover .primary{margin-top:28px;gap:22px;padding:15px 28px}
@@ -139,7 +139,7 @@
 
 .daypicker input[type=date]{height:44px}
 .daypicker a{min-height:44px}
-.hero-copy h2{max-width:56%;line-height:1.16}
+.hero-copy h2{max-width:56%;line-height:1.23}
 .food-query{position:relative;min-width:0}
 .food-query input{padding-right:54px}
 .food-query input::-webkit-search-cancel-button{appearance:none}
