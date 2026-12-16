@@ -1,6 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource/barlow-condensed/700.css";
-@import "@fontsource/barlow-condensed/800-italic.css";
+@import "@fontsource-variable/oswald";
 @import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/jetbrains-mono";
 @import "./performance.css";
@@ -8,7 +7,7 @@
 @theme {
     --font-sans: "Plus Jakarta Sans Variable", sans-serif;
     --font-mono: "JetBrains Mono Variable", monospace;
-    --font-display: "Barlow Condensed", sans-serif;
+    --font-display: "Oswald Variable", sans-serif;
     --color-zinc-950:#0D0E10; --color-zinc-900:#15171A; --color-zinc-800:#26292E;
     --color-zinc-400:#989da4; --color-lime-300:#E84C22; --color-lime-200:#ff7148;
     --color-sky-300:#F2F1ED; --color-amber-300:#ffa789; --color-amber-200:#ffd6be;
@@ -25,8 +24,8 @@
 }
 @layer base{
     body{background:var(--surface);color:var(--ink);font:500 15px/1.55 var(--font-sans);font-variant-numeric:tabular-nums;min-height:100dvh}
-    h1,h2,h3{font:700 25px/1.22 var(--font-display);letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:anywhere}
-    h1{font-size:clamp(36px,4vw,54px);letter-spacing:-.025em;margin-bottom:20px}
+    h1,h2,h3{font:600 23px/1.32 var(--font-display);letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:anywhere}
+    h1{font-size:clamp(32px,3.7vw,50px);letter-spacing:-.025em;margin-bottom:20px}
     h3{font-size:20px}
     a,button,summary{cursor:pointer;min-height:44px;font-weight:650;transition:background-color .12s ease-out,color .12s ease-out,border-color .12s ease-out}
     a{color:var(--accent);display:inline-flex;align-items:center;gap:7px;max-width:100%;overflow-wrap:anywhere}

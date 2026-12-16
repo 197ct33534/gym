@@ -24,9 +24,22 @@ Lệnh có -Install vừa cài vừa chạy. Lệnh kế tiếp dành cho nhữn
 
 ## Cách ly và kết quả
 
-run.py tạo khóa ứng dụng ngẫu nhiên, SQLite mới, thư mục storage và cache riêng, ba tài khoản mẫu và máy chủ 127.0.0.1 trên cổng tạm. seed.php kiểm tra cấu hình trước khi migrate. Không dùng cổng 8080, không gửi email, không gọi Gemini hay OpenAI. Máy chủ dừng và vùng dữ liệu tạm được dọn khi kết thúc bình thường hoặc test thất bại. Mỗi lần chạy giữ thư mục fit90-*-results riêng, đường dẫn in ở dòng Report. Mã 0 trong results.json là đạt. Xem server.log và ảnh PNG theo thiết bị khi điều tra lỗi.
+run.py tạo khóa ứng dụng ngẫu nhiên, SQLite mới, thư mục storage và cache riêng, ba tài khoản mẫu và máy chủ 127.0.0.1 trên cổng tạm. seed.php kiểm tra cấu hình trước khi migrate. Không dùng cổng 8080, không gửi email. Bộ test mặc định không gọi Gemini hay OpenAI. Máy chủ dừng và vùng dữ liệu tạm được dọn khi kết thúc bình thường hoặc test thất bại. Mỗi lần chạy giữ thư mục fit90-*-results riêng, đường dẫn in ở dòng Report. Mã 0 trong results.json là đạt. Xem server.log và ảnh PNG theo thiết bị khi điều tra lỗi.
 
 Quy trình GitHub Actions trong agent-browsers.yml chạy theo yêu cầu hoặc trên pull request phù hợp. Chỉ lưu ảnh và results.json trong ba ngày. Không đưa dữ liệu sản xuất hoặc khóa API vào artifact.
+
+## Kiểm tra Gemini thật theo yêu cầu
+
+Chạy riêng sau khi cài công cụ và build. Có thể phát sinh phí API. Chỉ lệnh có đối số duy nhất `gemini` sau đường dẫn công cụ mới bật Gemini. Máy chủ PHP và worker đọc khóa từ môi trường hoặc .env. Không ghi khóa vào mã nguồn. Không chạy bài này trên CI.
+
+Dùng ảnh [Banana-Single.jpg của Evan-Amos](https://commons.wikimedia.org/wiki/File:Banana-Single.jpg) và hồ sơ do seeder tạo. Kiểm tra SHA-256 trước khi gửi. Bài kiểm thử đối chiếu 100 g chuối với kho thực phẩm, kiểm tra nhật ký trống trước khi xác nhận, sau đó đối chiếu câu trả lời của Coach với mục tiêu 2400 kcal và 160 g đạm.
+
+```powershell
+$tools = 'D:/Codex-tmp/gym'
+$env:PLAYWRIGHT_BROWSERS_PATH = "$tools/pw"
+curl.exe -fsSL https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg -o "$tools/Banana-Single.jpg"
+& "$tools/mobilepy/Scripts/python.exe" -X utf8 tests/Agents/run.py $tools gemini
+```
 
 ## Giới hạn của chế độ tự động
 
